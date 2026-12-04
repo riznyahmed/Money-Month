@@ -1,9 +1,9 @@
-/* Money Month service worker. Build 4b28b6bbd2
+/* Money Month service worker. Build 1c8704426a
    - the app page: network first (so updates arrive), cached copy when offline
    - icons and manifest: cache first
    - fonts: cached after first use
    - everything else (the online database, logins) is never touched or stored here */
-const VER = 'money-month-4b28b6bbd2';
+const VER = 'money-month-1c8704426a';
 const FONTS = 'money-month-fonts';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-64.png'];
 

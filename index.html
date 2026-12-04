@@ -818,6 +818,26 @@ label.chk{white-space:nowrap}
 .gate-warn{margin:0;padding:10px 12px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-weight:600;font-size:13px;line-height:1.45}
 .gate-card .btn[disabled]{opacity:.7;cursor:progress}
 
+/* opening animation */
+#launch{position:fixed;inset:0;z-index:99;display:grid;place-content:center;background:var(--bg);pointer-events:none;animation:lnOut .5s ease 1.9s forwards}
+#launch .ln{display:flex;flex-direction:column;align-items:center;gap:6px}
+#launch .logo{transform:scale(2.7);margin:30px 30px 34px;animation:lnLogo .9s cubic-bezier(.2,.9,.25,1.25) both}
+#launch .ln-t{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+#launch .wm{font-size:34px;animation:lnRise .7s ease .55s both}
+#launch .ln-by{font-family:'Dancing Script','Segoe Script','Brush Script MT','Lucida Handwriting',cursive;font-weight:600;font-size:20px;color:var(--muted);margin-top:4px;animation:lnRise .6s ease 1.05s both}
+#launch .ln-bar{display:block;width:120px;height:3px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:22px;animation:lnRise .5s ease .9s both}
+#launch .ln-bar b{display:block;height:100%;width:100%;border-radius:99px;background:var(--brand);transform-origin:left;animation:lnFill 1s ease-in-out .9s both}
+@keyframes lnLogo{0%{transform:scale(.3) rotate(-16deg);opacity:0}60%{opacity:1}100%{transform:scale(2.7) rotate(0);opacity:1}}
+@keyframes lnRise{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes lnFill{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes lnOut{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#launch{display:none}}
+
+/* explore without an account */
+.gate-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:600;margin:2px 0}
+.gate-or::before,.gate-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gate-guest{width:100%;justify-content:center}
+
 /* online database */
 .gate-info{margin:0;padding:10px 12px;border-radius:10px;background:var(--brand-soft);color:var(--brand-ink);font-weight:600;font-size:13px;line-height:1.45}
 .gate-link2{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:12.5px;cursor:pointer;padding:6px;border-radius:8px;text-align:center}
@@ -857,6 +877,7 @@ label.chk{white-space:nowrap}
 <body>
 
 
+<div id="launch" aria-hidden="true"><div class="ln"><span class="logo"></span><span class="ln-t"><span class="wm"><span class="wm-a">Money</span> <span class="wm-b">Month</span></span><small class="ln-by">by Rizny</small></span><i class="ln-bar"><b></b></i></div></div>
 <div class="wrap"><div id="app"></div></div>
 <div id="sheet" hidden></div>
 
@@ -1030,7 +1051,7 @@ function enqueue(key,fn){const p=(queues[key]||Promise.resolve()).then(fn).catch
 function lsSave(){if(!userName())return;try{localStorage.setItem(ukey(LS_KEY),JSON.stringify({profile:S.profile,months:S.months}))}catch(e){}try{cloudQueue()}catch(e){}}
 function clearReceipts(){try{localStorage.removeItem('money-month-share-seen');if(RC.db){RC.db.close();RC.db=null}if(window.indexedDB)indexedDB.deleteDatabase('money-month-share-receipts')}catch(e){}}
 function lsLoad(){
-  {const a0=accGet()[userSlug()];if(userName()&&(!a0||(a0.cloud&&(!cloudOn()||!cloudSess()))||(!a0.cloud&&cloudOn())))setUserName('')}
+  {const a0=accGet()[userSlug()];if(userName()&&!isGuest()&&(!a0||(a0.cloud&&(!cloudOn()||!cloudSess()))||(!a0.cloud&&cloudOn())))setUserName('')}
   if(!userName()){S.profile=defProfile();S.months={};return}
   try{
     claimLegacy();
@@ -1230,7 +1251,7 @@ function render(){
   else if(ui.tab==='terms')body=termsTab();
   else if(ui.tab==='subs')body=subsTab();
   else body=accountsTab();
-  app.innerHTML='<a class="skip" href="#main">Skip to content</a><div class="shell'+(sideCollapsed()?' collapsed':'')+'">'+sidebar()+'<div class="main">'+topbar()+'<main class="stack" id="main">'+backupBannerHtml()+(ui.note?'<div class="banner"><span>'+esc(ui.note)+'</span></div>':'')+(S.profile.startMonth&&ymOf(today())<S.profile.startMonth?'<div class="banner good"><span>Your plan starts in '+esc(monthName(S.profile.startMonth))+'. Until then this page shows how that month will look.</span></div>':'')+(S.profile.sample?'<div class="banner"><span>You are looking at sample data. Clear it when you are ready to use your own.</span><button class="btn small" data-act="clear-sample">Clear sample data</button></div>':'')+body+'</main><p class="foot">'+(store.mode==='db'?'Saved privately to your Claude account. Only you can see it.':'Saved in this browser only. Open Backup and data in the menu to keep a copy.')+'</p></div></div>'+bottomNav();
+  app.innerHTML='<a class="skip" href="#main">Skip to content</a><div class="shell'+(sideCollapsed()?' collapsed':'')+'">'+sidebar()+'<div class="main">'+topbar()+'<main class="stack" id="main">'+(isGuest()?'<div class="banner guest-b"><span><b>You are exploring as a guest.</b> Your numbers stay on this device only and are not saved online.</span><button class="btn small" data-act="guest-signup">Create account</button></div>':'')+backupBannerHtml()+(ui.note?'<div class="banner"><span>'+esc(ui.note)+'</span></div>':'')+(S.profile.startMonth&&ymOf(today())<S.profile.startMonth?'<div class="banner good"><span>Your plan starts in '+esc(monthName(S.profile.startMonth))+'. Until then this page shows how that month will look.</span></div>':'')+(S.profile.sample?'<div class="banner"><span>You are looking at sample data. Clear it when you are ready to use your own.</span><button class="btn small" data-act="clear-sample">Clear sample data</button></div>':'')+body+'</main><p class="foot">'+(store.mode==='db'?'Saved privately to your Claude account. Only you can see it.':'Saved in this browser only. Open Backup and data in the menu to keep a copy.')+'</p></div></div>'+bottomNav();
   if(ui.tab==='transactions')renderTxList();
   if(ui.tab==='terms')renderTermsList();
   addInfoIcons(app);blurAmounts(app);
@@ -1336,14 +1357,14 @@ document.addEventListener('keydown',e=>{
 });
 function sidebar(){
   const col=sideCollapsed();
-  return '<aside class="side"><div class="brand"><span class="logo"></span><span class="brand-t"><span class="wm"><span class="wm-a">Money</span> <span class="wm-b">Month</span></span><small class="by">by Rizny</small></span><button class="iconbtn side-tg" data-act="side-toggle" aria-expanded="'+(!col)+'" aria-label="'+(col?'Show menu':'Hide menu')+'" title="'+(col?'Show menu  ( [ )':'Hide menu  ( [ )')+'">'+ico('panel',18)+'</button></div><nav aria-label="Main">'+NAV.map(g=>'<div class="nav-group"><div class="nav-h">'+g[0]+'</div>'+g[1].map(i=>'<button class="nav-i" data-act="tab" data-v="'+i[0]+'" title="'+i[1]+'"'+(ui.tab===i[0]?' aria-current="page"':'')+'>'+ico(i[2],18)+'<span>'+i[1]+'</span></button>').join('')+'</div>').join('')+'</nav><div class="side-foot"><button class="nav-i" data-act="data" title="Backup and data">'+ico('doc',18)+'<span>Backup and data</span></button><button class="nav-i" data-act="help" title="How to use">'+ico('help',18)+'<span>How to use</span></button><button class="nav-i" data-act="theme" title="Appearance">'+ico('palette',18)+'<span>Appearance</span></button><button class="nav-i" data-act="settings" title="Settings">'+ico('gear',18)+'<span>Settings</span></button><p id="lastbk-side">'+esc(lastBackupText())+'</p>'+userCard()+'</div></aside>';
+  return '<aside class="side"><div class="brand"><span class="logo"></span><span class="brand-t"><span class="wm"><span class="wm-a">Money</span> <span class="wm-b">Month</span></span></span><button class="iconbtn side-tg" data-act="side-toggle" aria-expanded="'+(!col)+'" aria-label="'+(col?'Show menu':'Hide menu')+'" title="'+(col?'Show menu  ( [ )':'Hide menu  ( [ )')+'">'+ico('panel',18)+'</button></div><nav aria-label="Main">'+NAV.map(g=>'<div class="nav-group"><div class="nav-h">'+g[0]+'</div>'+g[1].map(i=>'<button class="nav-i" data-act="tab" data-v="'+i[0]+'" title="'+i[1]+'"'+(ui.tab===i[0]?' aria-current="page"':'')+'>'+ico(i[2],18)+'<span>'+i[1]+'</span></button>').join('')+'</div>').join('')+'</nav><div class="side-foot"><button class="nav-i" data-act="data" title="Backup and data">'+ico('doc',18)+'<span>Backup and data</span></button><button class="nav-i" data-act="help" title="How to use">'+ico('help',18)+'<span>How to use</span></button><button class="nav-i" data-act="theme" title="Appearance">'+ico('palette',18)+'<span>Appearance</span></button><button class="nav-i" data-act="settings" title="Settings">'+ico('gear',18)+'<span>Settings</span></button><p id="lastbk-side">'+esc(lastBackupText())+'</p>'+userCard()+'</div></aside>';
 }
 function topbar(){
   const showMonth=ui.tab==='overview'||ui.tab==='budget'||ui.tab==='transactions'||ui.tab==='plan'||ui.tab==='goals'||ui.tab==='subs'||(ui.tab==='statement'&&(ui.sp||'m')==='m');
   const pg=PAGE[ui.tab]||['Money Month',''];
   const month=showMonth?'<div class="month"><button class="iconbtn" data-act="month-prev" aria-label="Previous month">‹</button><span class="label">'+esc(monthName(ui.month))+'</span><button class="iconbtn" data-act="month-next" aria-label="Next month">›</button>'+(ui.month!==curYM()?'<button class="btn ghost small" data-act="month-today">This month</button>':'')+'</div>':'';
   const ov=ui.tab==='overview';
-  return '<header class="top"><div class="top-l"><div>'+(ov?'<div class="brand top-brand"><span class="logo"></span><span class="brand-t"><span class="wm"><span class="wm-a">Money</span> <span class="wm-b">Month</span></span><small class="by">by Rizny</small></span></div>':'')+'<div'+(ov?' class="ov-ttl"':'')+'><h1>'+pg[0]+'</h1><p class="sub">'+pg[1]+'</p></div></div>'+month+'</div><div class="top-r"><button class="btn ghost hide-sm srch" data-act="cmd" title="Search pages and actions (Ctrl K)">'+ico('search',16)+'<span>Search</span><kbd>Ctrl K</kbd></button><button class="iconbtn show-sm" data-act="cmd" aria-label="Search" title="Search">'+ico('search',18)+'</button><button class="btn" data-act="add">'+ico('plus',16)+'<span>Add</span></button><button class="btn ghost hide-sm" data-act="tab" data-v="statement">'+ico('doc',16)+'<span>Statement</span></button><button class="iconbtn" data-act="privacy" aria-label="Hide or show amounts" title="Hide or show amounts" aria-pressed="'+!!(ui.theme&&ui.theme.priv)+'">'+ico((ui.theme&&ui.theme.priv)?'eyeoff':'eye',18)+'</button><button class="iconbtn" data-act="help" aria-label="How to use" title="How to use">'+ico('help',18)+'</button><button class="iconbtn hide-sm" data-act="theme" aria-label="Colours and theme" title="Colours and theme">'+ico('palette',18)+'</button><button class="iconbtn hide-sm" data-act="settings" aria-label="Budget settings" title="Budget settings">'+ico('gear',18)+'</button></div></header>';
+  return '<header class="top"><div class="top-l"><div>'+(ov?'<div class="brand top-brand"><span class="logo"></span><span class="brand-t"><span class="wm"><span class="wm-a">Money</span> <span class="wm-b">Month</span></span></span></div>':'')+'<div'+(ov?' class="ov-ttl"':'')+'><h1>'+pg[0]+'</h1><p class="sub">'+pg[1]+'</p></div></div>'+month+'</div><div class="top-r"><button class="btn ghost hide-sm srch" data-act="cmd" title="Search pages and actions (Ctrl K)">'+ico('search',16)+'<span>Search</span><kbd>Ctrl K</kbd></button><button class="iconbtn show-sm" data-act="cmd" aria-label="Search" title="Search">'+ico('search',18)+'</button><button class="btn" data-act="add">'+ico('plus',16)+'<span>Add</span></button><button class="btn ghost hide-sm" data-act="tab" data-v="statement">'+ico('doc',16)+'<span>Statement</span></button><button class="iconbtn" data-act="privacy" aria-label="Hide or show amounts" title="Hide or show amounts" aria-pressed="'+!!(ui.theme&&ui.theme.priv)+'">'+ico((ui.theme&&ui.theme.priv)?'eyeoff':'eye',18)+'</button><button class="iconbtn" data-act="help" aria-label="How to use" title="How to use">'+ico('help',18)+'</button><button class="iconbtn hide-sm" data-act="theme" aria-label="Colours and theme" title="Colours and theme">'+ico('palette',18)+'</button><button class="iconbtn hide-sm" data-act="settings" aria-label="Budget settings" title="Budget settings">'+ico('gear',18)+'</button></div></header>';
 }
 function bottomNav(){
   const it=(v,l,ic)=>'<button class="bn" data-act="tab" data-v="'+v+'"'+(ui.tab===v?' aria-current="page"':'')+'>'+ico(ic,22)+'<span>'+l+'</span></button>';
@@ -1355,7 +1376,11 @@ function moreSheet(){
   const tab=(v,t,ic)=>row('data-act="tab" data-v="'+v+'"',ic,t);
   const grp=(h,rows)=>'<section class="more-g"><h3 class="more-h">'+h+'</h3><div class="more-card">'+rows+'</div></section>';
   const n=userLabel();
-  const acct=n
+  const acct=isGuest()
+    ?'<div class="more-i more-user"><i class="usr-av" aria-hidden="true">G</i><span>Guest<small>Saved on this device only</small></span></div>'
+     +row('data-act="guest-signup"','user','Create account','Keep your budget online and open it on any device')
+     +row('data-act="logout" data-arm="Tap again to exit. The guest budget on this device will be cleared"','out','Exit guest mode','Clears the guest budget from this device','danger-i')
+    :n
     ?'<div class="more-i more-user"><i class="usr-av" aria-hidden="true">'+esc(n.charAt(0).toUpperCase())+'</i><span>'+esc(n)+'<small'+(cloudOn()?' class="sync-s" data-sync data-act="sync-now" data-state="'+(ui.sync||'ok')+'">'+esc(syncText()):'>Logged in on this device')+'</small></span></div>'
      +row('data-act="pw-open"','key','Change password','For '+esc(n))
      +row('data-act="logout"','out','Log out','Your numbers are hidden until you log in again','danger-i')
@@ -1365,7 +1390,7 @@ function moreSheet(){
    +'<button class="more-search" data-act="cmd">'+ico('search',18)+'<span>Search pages and actions</span></button>'
    +grp('Money',tab('budget','Budget','budget')+tab('goals','Savings goals','goals')+tab('rp','Money owed','swap')+tab('subs','Subscriptions','repeat')+tab('accounts','Bank accounts','bank'))
    +grp('Reports',tab('statement','Statement','doc')+tab('terms','Word meanings','book'))
-   +grp('Preferences',row('data-act="privacy"','eye','Hide or show amounts')+row('data-act="theme"','palette','Appearance')+row('data-act="data"','doc','Backup and data')+row('data-act="settings"','gear','Settings')+row('data-act="help"','help','How to use'))
+   +grp('Preferences',row('data-act="theme"','palette','Appearance')+row('data-act="data"','doc','Backup and data')+row('data-act="settings"','gear','Settings')+row('data-act="help"','help','How to use'))
    +grp('Account',acct)
    +'</div>';
 }
@@ -1402,10 +1427,10 @@ function themeSheet(){
 }
 
 function welcome(){
-  return '<div class="welcome"><div class="brand"><span class="logo"></span><span class="brand-t"><span class="wm"><span class="wm-a">Money</span> <span class="wm-b">Month</span></span><small class="by">by Rizny</small></span></div><h1>Know what is safe to spend this month.</h1><p class="muted">Set a monthly budget, then add each expense or paste the text message your bank sends. Money Month reads the amount and shop, picks a category and shows what is left, per day.</p>'
-   +'<div class="card" style="display:grid;gap:12px"><div class="row2"><div class="field"><label for="w-budget">Monthly budget</label><input id="w-budget" type="number" inputmode="decimal" min="0" placeholder="e.g. 150000"></div><div class="field"><label for="w-cur">Currency</label><select id="w-cur">'+CURRENCIES.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></div></div><div class="btns" style="justify-content:flex-start"><button class="btn" data-act="start">Start tracking</button><button class="btn ghost" data-act="sample">Explore with sample data</button></div></div>'
+  return '<div class="welcome"><div class="brand"><span class="logo"></span><span class="brand-t"><span class="wm"><span class="wm-a">Money</span> <span class="wm-b">Month</span></span></span></div><h1>Know what is safe to spend this month.</h1><p class="muted">Set a monthly budget, then add each expense or paste the text message your bank sends. Money Month reads the amount and shop, picks a category and shows what is left, per day.</p>'
+   +'<div class="card" style="display:grid;gap:12px"><div class="row2"><div class="field"><label for="w-budget">Monthly budget</label><input id="w-budget" type="number" inputmode="decimal" min="0" placeholder="e.g. 150000"></div><div class="field"><label for="w-cur">Currency</label><select id="w-cur">'+CURRENCIES.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></div></div><div class="btns" style="justify-content:flex-start"><button class="btn" data-act="start">Start tracking</button><button class="btn ghost" data-act="sample">Explore with sample data</button><button class="btn ghost" data-act="later">Do this later</button></div></div>'
    +undoCard()+(ui.note?'<p class="hint">'+esc(ui.note)+'</p>':'')
-   +(userName()?'<p class="hint welcome-who">Logged in as <b>'+esc(userLabel())+'</b>. <button class="btn ghost small" data-act="logout">Log out</button></p>':'')
+   +(isGuest()?'<p class="hint welcome-who">Exploring as a <b>guest</b>. Nothing is saved online. <button class="btn ghost small" data-act="guest-signup">Create account</button> <button class="btn ghost small" data-act="logout">Exit guest mode</button></p>':userName()?'<p class="hint welcome-who">Logged in as <b>'+esc(userLabel())+'</b>. <button class="btn ghost small" data-act="logout">Log out</button></p>':'')
    +'<p class="hint">'+(store.mode==='db'?'Everything you enter is saved privately to your Claude account. Only you can see it.':'Everything you enter is saved in this browser only.')+'</p></div>';
 }
 function badge(catId){const c=isInc(catOf(catId).id)?'+':catName(catId).slice(0,1);return '<span class="badge" style="background:'+catColor(catId)+'">'+esc(c)+'</span>'}
@@ -3041,6 +3066,8 @@ function hashPw(pw,salt){
 function newSalt(){const u=new Uint8Array(16);try{crypto.getRandomValues(u)}catch(e){for(let i=0;i<16;i++)u[i]=Math.floor(Math.random()*256)}return toHex(u)}
 
 function storageOK(){try{const k='__mm_probe';localStorage.setItem(k,'1');const ok=localStorage.getItem(k)==='1';localStorage.removeItem(k);return ok}catch(e){return false}}
+const GUEST_ID='guest on this device';
+function isGuest(){return userName()===GUEST_ID}
 const NO_STORE_MSG='This browser is blocking saved data, so accounts cannot be kept. Open the file in a normal (not private) window and allow site data.';
 const ACC_KEY='money-month-share-accounts';
 function accGet(){try{return JSON.parse(localStorage.getItem(ACC_KEY)||'{}')||{}}catch(e){return{}}}
@@ -3059,7 +3086,7 @@ function cloudCfg(){const c=cxJson(CFG_KEY);return c&&c.url&&c.key?c:CLOUD_DEFAU
 function cloudOn(){const c=cloudCfg();return !!(c.url&&c.key)}
 function cloudSess(){return cxJson(SESS_KEY)}
 function setCloudSess(x){if(x)cxSet(SESS_KEY,JSON.stringify(x));else cxDel(SESS_KEY)}
-function userLabel(){const a=accGet()[userSlug()];return (a&&a.name)||userName()}
+function userLabel(){if(isGuest())return 'Guest';const a=accGet()[userSlug()];return (a&&a.name)||userName()}
 async function sb(path,o){
   o=o||{};const c=cloudCfg();
   const h={'apikey':c.key,'Content-Type':'application/json'};
@@ -3213,6 +3240,16 @@ async function cloudSubmit(btn,lab){
     if(!r.ok)return fail(sbErr(r,'The code could not be sent.'));
     ui.authMode='reset';ui.authEmail=email;ui.gateNote='';render();return;
   }
+  if(mode==='newpw'){
+    if(!ui.rec)return fail('This link has expired. Go back to log in and choose Forgot password.');
+    if(pw.length<6)return fail('Choose a password with at least 6 characters.');
+    if(pw!==pw2)return fail('The two passwords do not match.');
+    const u=await sb('/auth/v1/user',{method:'PUT',token:ui.rec.access,body:{password:pw}});
+    if(!u.ok)return fail(sbErr(u,'The password could not be changed. The link may have expired, so ask for a new code.'));
+    const j=u.json||{},um=j.user_metadata||{};
+    const sess={access:ui.rec.access,refresh:ui.rec.refresh,exp:ui.rec.exp,uid:j.id,email:String(j.email||'').toLowerCase(),name:um.name||String(j.email||'').split('@')[0]};
+    ui.rec=null;return cloudEnter(sess);
+  }
   if(mode==='reset'){
     const code=g('u-code').replace(/\s+/g,'');
     if(!code)return fail('Please type the code from your email.');
@@ -3238,6 +3275,20 @@ async function cloudSubmit(btn,lab){
   ui.fails=0;ui.lockUntil=0;
   return cloudEnter(sessFrom(r.json));
 }
+/* a reset LINK (older email template) lands here with the details after the # sign */
+function recoveryFromHash(){
+  let h='';try{h=location.hash||''}catch(e){}
+  if(!/[#&](access_token|error)=/.test(h))return false;
+  const p={};h.replace(/^#/,'').split('&').forEach(x=>{const i=x.indexOf('=');if(i>0){try{p[x.slice(0,i)]=decodeURIComponent(x.slice(i+1).replace(/\+/g,' '))}catch(e){}}});
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(p.error&&!p.access_token){ui.introOn=false;ui.authMode='login';ui.gateNote='That link has expired or was already used. Choose Forgot password to get a new code.';if(userName()){setUserName('');setCloudSess(null)}return true}
+  if(p.type==='recovery'&&p.access_token){
+    ui.rec={access:p.access_token,refresh:p.refresh_token||'',exp:Date.now()+(+p.expires_in||3600)*1000};
+    if(userName()){setUserName('');setCloudSess(null)}
+    ui.introOn=false;ui.authMode='newpw';ui.gateNote='';return true;
+  }
+  return false;
+}
 async function cloudPwSave(){
   const g=i=>(document.getElementById(i)||{}).value||'',s=cloudSess();
   if(!s)return 'Please log in again.';
@@ -3262,20 +3313,34 @@ async function cloudSignOut(){
   setCloudSess(null);ui.opening=false;ui.sync='ok';
   finishLeave();
 }
-function leaveUser(){if(cloudOn()&&cloudSess()){cloudSignOut();return}finishLeave()}
+function guestWipe(){[ukey(LS_KEY),ukey(UNDO_KEY),ukey(BK),ukey(CONF_KEY)].forEach(cxDel)}
+function enterGuest(){
+  setUserName(GUEST_ID);S.profile=defProfile();S.months={};lsLoad();
+  ui.introOn=false;ui.authMode='login';ui.authEmail='';ui.gateNote='';
+  resetView();renderSheet();render();toast('You are exploring as a guest. Nothing is saved online.',5000);
+}
+function guestSignup(){
+  if(isGuest()){
+    const raw=cxGet(ukey(LS_KEY));
+    if(raw&&(S.profile.setup||Object.keys(S.months||{}).length))cxSet(MIG_KEY,JSON.stringify({name:'Guest',raw:raw}));
+    guestWipe();
+  }
+  finishLeave();ui.introOn=false;ui.authMode='signup';render();
+}
+function leaveUser(){if(isGuest()){guestWipe();finishLeave();return}if(cloudOn()&&cloudSess()){cloudSignOut();return}finishLeave()}
 function cloudGate(){
   const m=ui.authMode||'login',su=m==='signup';
-  const T={login:'Welcome back',signup:'Create your account',forgot:'Reset your password',reset:'Enter your code'};
-  const P={login:'Log in to open your budget. It opens on any device where you log in.',signup:'Your budget is saved safely online, so you can open it on any device.',forgot:'Type your email and we will send you a 6-digit code.',reset:'We sent a code to '+esc(ui.authEmail||'your email')+'. Type it here and choose a new password.'};
+  const T={login:'Welcome back',signup:'Create your account',forgot:'Reset your password',reset:'Enter your code',newpw:'Choose a new password'};
+  const P={login:'Log in to open your budget. It opens on any device where you log in.',signup:'Your budget is saved safely online, so you can open it on any device.',forgot:'Type your email and we will send you a 6-digit code.',reset:'We sent a 6-digit code to '+esc(ui.authEmail||'your email')+'. It can take a minute, so also look in Junk or Spam. Type it here and choose a new password.',newpw:'Your link worked. Type the new password you want to use.'};
   const f=(id,label,attrs)=>'<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" '+attrs+'></div>';
   const pwa='autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64"';
   let fields='';
   if(su)fields+=f('u-name','Your name','type="text" maxlength="40" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="e.g. Rizny"');
-  if(m!=='reset')fields+=f('u-email','Email','type="email" inputmode="email" maxlength="120" autocomplete="'+(su?'email':'username')+'" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(ui.authEmail||'')+'" placeholder="you@example.com"');
+  if(m!=='reset'&&m!=='newpw')fields+=f('u-email','Email','type="email" inputmode="email" maxlength="120" autocomplete="'+(su?'email':'username')+'" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(ui.authEmail||'')+'" placeholder="you@example.com"');
   if(m==='reset')fields+=f('u-code','6-digit code','type="text" inputmode="numeric" maxlength="12" autocomplete="one-time-code" placeholder="123456"');
-  if(m!=='forgot')fields+=f('u-pw',m==='reset'?'New password':'Password','type="password" autocomplete="'+(m==='login'?'current-password':'new-password')+'" '+pwa);
-  if(su||m==='reset')fields+=f('u-pw2','Repeat password','type="password" autocomplete="new-password" '+pwa);
-  const btn={login:'Log in',signup:'Sign up',forgot:'Send code',reset:'Set password and log in'}[m];
+  if(m!=='forgot')fields+=f('u-pw',m==='reset'||m==='newpw'?'New password':'Password','type="password" autocomplete="'+(m==='login'?'current-password':'new-password')+'" '+pwa);
+  if(su||m==='reset'||m==='newpw')fields+=f('u-pw2','Repeat password','type="password" autocomplete="new-password" '+pwa);
+  const btn={login:'Log in',signup:'Sign up',forgot:'Send code',reset:'Set password and log in',newpw:'Save password and log in'}[m];
   const alt=m==='login'?'<button type="button" class="btn ghost" data-act="auth-mode" data-v="signup">New here? Sign up</button>':'<button type="button" class="btn ghost" data-act="auth-mode" data-v="login">Back to log in</button>';
   return '<div class="gate">'+gateBackdrop('login',0)
    +'<section class="gate-card" aria-label="'+T[m]+'">'
@@ -3284,10 +3349,12 @@ function cloudGate(){
    +(ui.gateNote?'<p class="gate-info" role="status">'+esc(ui.gateNote)+'</p>':'')
    +(storageOK()?'':'<p class="gate-warn" role="alert">'+NO_STORE_MSG+'</p>')
    +'<form class="gate-form" id="auth-form" autocomplete="on" novalidate>'+fields
-   +(m==='login'||su||m==='reset'?'<label class="chk"><input type="checkbox" id="u-show"> Show password</label>':'')
+   +(m==='login'||su||m==='reset'||m==='newpw'?'<label class="chk"><input type="checkbox" id="u-show"> Show password</label>':'')
    +'<div id="f-err" class="small" aria-live="polite"></div>'
    +'<div class="btns gate-btns"><button type="button" class="btn" data-act="user-save">'+btn+'</button>'+alt+'</div></form>'
    +(m==='login'?'<button type="button" class="gate-link2" data-act="auth-mode" data-v="forgot">Forgot password?</button>':'')
+   +(m==='reset'?'<button type="button" class="gate-link2" data-act="auth-mode" data-v="forgot">Send me a new code</button>':'')
+   +(m==='login'||su?'<div class="gate-or"><span>or</span></div><button type="button" class="btn ghost gate-guest" data-act="guest-start">Explore first, sign up later</button><p class="hint gate-hint">No account needed. Anything you try stays on this device only and nothing is saved online.</p>':'')
    +'<p class="hint gate-hint">Your budget is stored in your own online account and kept on this device so it opens quickly.</p>'
    +'<button class="gate-link" data-act="intro-open">Take the quick tour</button>'
    +'</section></div>';
@@ -3480,6 +3547,7 @@ function enterUser(name){setUserName(name);S.profile=defProfile();S.months={};ls
 function userCard(){
   const n=userLabel();
   if(!n)return '';
+  if(isGuest())return '<div class="usr"><span class="usr-av" aria-hidden="true">G</span><span class="usr-t"><b>Guest</b><small>Saved on this device only</small></span><button class="iconbtn" data-act="guest-signup" aria-label="Create account" title="Create account">'+ico('user',16)+'</button><button class="iconbtn" data-act="logout" aria-label="Exit guest mode" title="Exit guest mode">'+ico('out',16)+'</button></div>';
   return '<div class="usr"><span class="usr-av" aria-hidden="true">'+esc(n.charAt(0).toUpperCase())+'</span><span class="usr-t"><b>'+esc(n)+'</b><small'+(cloudOn()?' class="sync-s" data-sync data-act="sync-now" data-state="'+(ui.sync||'ok')+'">'+esc(syncText()):'>Logged in')+'</small></span><button class="iconbtn" data-act="pw-open" aria-label="Change password" title="Change password">'+ico('key',16)+'</button><button class="iconbtn" data-act="logout" aria-label="Log out" title="Log out">'+ico('out',16)+'</button></div>';
 }
 function dataSheet(){
@@ -3492,8 +3560,8 @@ function dataSheet(){
    +'<label class="more-i" style="cursor:pointer">'+ico('swap',20)+'<span>Restore backup<small>Replaces the data on this device</small></span><input id="restore" type="file" accept="application/json" hidden></label>'
    +'<button class="more-i" data-act="export">'+ico('list',20)+'<span>Export this month<small>CSV file for a spreadsheet</small></span></button>'
    +'<button class="more-i" data-act="ics">'+ico('plan',20)+'<span>Monthly backup reminder<small>Adds a reminder to your calendar</small></span></button>'
-   +'<button class="more-i" data-act="pw-open">'+ico('key',20)+'<span>Change password<small>For '+esc(userLabel())+'</small></span></button>'
-   +(CLOUD_DEFAULT.url?'':'<button class="more-i" data-act="cloud-open">'+ico('bank',20)+'<span>Online database<small>'+(cloudOn()?'Connected. Tap to manage':'Keep your budget online (optional)')+'</small></span></button>')
+   +(isGuest()?'':'<button class="more-i" data-act="pw-open">'+ico('key',20)+'<span>Change password<small>For '+esc(userLabel())+'</small></span></button>')
+   +(CLOUD_DEFAULT.url||isGuest()?'':'<button class="more-i" data-act="cloud-open">'+ico('bank',20)+'<span>Online database<small>'+(cloudOn()?'Connected. Tap to manage':'Keep your budget online (optional)')+'</small></span></button>')
    +(undoInfo()?'<button class="more-i" data-act="undo-clear">'+ico('swap',20)+'<span>Undo last clear<small>Brings back the data you cleared</small></span></button>':'')
    +'</div>'
    +'<div class="field"><label>Start over</label></div><div class="btns" style="justify-content:flex-start">'
@@ -3566,6 +3634,7 @@ document.addEventListener('click',e=>{
     case 'edit-acc':{const x=S.profile.accounts.find(t=>t.id===b.dataset.id);if(x)openSheet('acc',x);break}
     case 'example':fillExample(+b.dataset.i);break;
     case 'parse':fillFromSMS(val('f-sms'));break;
+    case 'later':{S.profile.budget=0;S.profile.currency=val('w-cur')||'Rs.';S.profile.setup=true;S.profile.noAuto=true;saveProfile();render();toast('No problem. You can set your monthly budget any time in Settings.',5000);break}
     case 'start':{const bud=parseFloat(val('w-budget'));S.profile.budget=bud>0?bud:0;S.profile.currency=val('w-cur')||'Rs.';S.profile.setup=true;S.profile.noAuto=true;saveProfile();render();if(!bud)openSheet('settings');break}
     case 'sample':{const s=makeSample();S.profile=s.profile;S.months=s.months;ui.month=ymOf(today());ui.sheet=null;renderSheet();persistAll();render();break}
     case 'clear-sample':case 'reset':{if(a==='reset'){saveUndo();clearReceipts();ui.tab='overview';ui.note=''}S.profile=Object.assign(defProfile(),{setup:a==='clear-sample',noAuto:a==='clear-sample'});const old=Object.keys(S.months);S.months={};ui.sheet=null;renderSheet();persistAll(old);ui.month=curYM();render();break}
@@ -3671,7 +3740,7 @@ document.addEventListener('click',e=>{
     case 'intro-back':ui.intro=Math.max(0,(ui.intro||0)-1);render();break;
     case 'intro-done':markSeen('intro');markSeen('tour');ui.introOn=false;ui.authMode='login';render();break;
     case 'intro-open':ui.intro=0;ui.introOn=true;render();break;
-    case 'auth-mode':{ui.authName=(($('#u-name')||{}).value||'');ui.authEmail=(($('#u-email')||{}).value||'').trim();const v0=b.dataset.v;ui.authMode=(v0==='signup'||v0==='forgot')?v0:'login';ui.gateNote='';render();break}
+    case 'auth-mode':{ui.authName=(($('#u-name')||{}).value||'');{const e0=$('#u-email');if(e0)ui.authEmail=(e0.value||'').trim()}ui.rec=null;const v0=b.dataset.v;ui.authMode=(v0==='signup'||v0==='forgot')?v0:'login';ui.gateNote='';render();break}
     case 'cloud-open':openSheet('cloud');break;
     case 'cloud-test':cloudTest();break;
     case 'cloud-save':cloudSaveCfg();break;
@@ -3680,6 +3749,8 @@ document.addEventListener('click',e=>{
     case 'pw-open':openSheet('pw');break;
     case 'pw-save':{if(cloudOn()&&cloudSess()){cloudPwSave().then(m=>{const e=$('#f-err');if(e){e.className=m?'bad-t small':'ok small';e.textContent=m||'Password changed.'}if(!m)setTimeout(()=>{if(ui.sheet&&ui.sheet.kind==='pw'){ui.sheet=null;renderSheet()}},900)});break}const m=pwSave();const e=$('#f-err');if(e){e.className=m?'bad-t small':'ok small';e.textContent=m||'Password changed.'}if(!m)setTimeout(()=>{if(ui.sheet&&ui.sheet.kind==='pw'){ui.sheet=null;renderSheet()}},900);break}
     case 'logout':leaveUser();break;
+    case 'guest-start':enterGuest();break;
+    case 'guest-signup':guestSignup();break;
     case 'cmd-run':cmdRun(+b.dataset.i);break;
     case 'rc-view':{const r=ui.sheet&&ui.sheet.data&&ui.sheet.data.receipt;if(!r)break;rcGet(r.id).then(rec=>{if(rec)showRc(rec.blob,rec.name,rec.type);else{const e=$('#rc-prev');if(e)e.textContent='This receipt is no longer stored in this browser.'}}).catch(()=>{const e=$('#rc-prev');if(e)e.textContent='Could not open the receipt in this browser.'});break}
     case 'rc-remove':{ui.rcRemove=true;const e=$('#rc-cur');if(e)e.innerHTML='<span class="muted">The receipt will be removed when you save.</span>';const p=$('#rc-prev');if(p)p.innerHTML='';break}
@@ -3797,7 +3868,8 @@ window.addEventListener('storage',e=>{if(e.key===ukey(LS_KEY)&&userName()&&store
 ui.theme=loadTheme();applyTheme();
 render();
 const boot=()=>initStore();
-if(window.claude&&window.claude.use)boot();else{store.mode='local';lsLoad();ui.loaded=true;ui.month=curYM();render();maybeTour();cloudStart()}
+(function(){var l=document.getElementById('launch');if(!l)return;var rm=function(){if(l.parentNode)l.parentNode.removeChild(l)};l.addEventListener('animationend',function(e){if(e.target===l&&e.animationName==='lnOut')rm()});setTimeout(rm,3400)})();
+if(window.claude&&window.claude.use)boot();else{store.mode='local';recoveryFromHash();lsLoad();ui.loaded=true;ui.month=curYM();render();maybeTour();cloudStart()}
 })();
 </script>
 
