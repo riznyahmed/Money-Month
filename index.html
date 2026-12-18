@@ -3330,17 +3330,17 @@ function guestSignup(){
 function leaveUser(){if(isGuest()){guestWipe();finishLeave();return}if(cloudOn()&&cloudSess()){cloudSignOut();return}finishLeave()}
 function cloudGate(){
   const m=ui.authMode||'login',su=m==='signup';
-  const T={login:'Welcome back',signup:'Create your account',forgot:'Reset your password',reset:'Enter your code',newpw:'Choose a new password'};
-  const P={login:'Log in to open your budget. It opens on any device where you log in.',signup:'Your budget is saved safely online, so you can open it on any device.',forgot:'Type your email and we will send you a 6-digit code.',reset:'We sent a 6-digit code to '+esc(ui.authEmail||'your email')+'. It can take a minute, so also look in Junk or Spam. Type it here and choose a new password.',newpw:'Your link worked. Type the new password you want to use.'};
+  const T={login:'Welcome back',signup:'Create your account',forgot:'Reset your password',reset:'Check your email',newpw:'Choose a new password'};
+  const P={login:'Log in to open your budget. It opens on any device where you log in.',signup:'Your budget is saved safely online, so you can open it on any device.',forgot:'Type your email and we will email you what you need to choose a new password. If nothing arrives, ask the person who gave you the app to reset it for you.',reset:'We emailed '+esc(ui.authEmail||'your email')+'. It can take a minute, so also look in Junk or Spam. If the email shows a 6-digit code, type it here and choose a new password. If it shows a link, open that link on this phone instead. Nothing arrived? Ask the person who gave you the app to reset your password.',newpw:'Your link worked. Type the new password you want to use.'};
   const f=(id,label,attrs)=>'<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" '+attrs+'></div>';
   const pwa='autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64"';
   let fields='';
   if(su)fields+=f('u-name','Your name','type="text" maxlength="40" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="e.g. Rizny"');
   if(m!=='reset'&&m!=='newpw')fields+=f('u-email','Email','type="email" inputmode="email" maxlength="120" autocomplete="'+(su?'email':'username')+'" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(ui.authEmail||'')+'" placeholder="you@example.com"');
-  if(m==='reset')fields+=f('u-code','6-digit code','type="text" inputmode="numeric" maxlength="12" autocomplete="one-time-code" placeholder="123456"');
+  if(m==='reset')fields+=f('u-code','6-digit code (if the email has one)','type="text" inputmode="numeric" maxlength="12" autocomplete="one-time-code" placeholder="123456"');
   if(m!=='forgot')fields+=f('u-pw',m==='reset'||m==='newpw'?'New password':'Password','type="password" autocomplete="'+(m==='login'?'current-password':'new-password')+'" '+pwa);
   if(su||m==='reset'||m==='newpw')fields+=f('u-pw2','Repeat password','type="password" autocomplete="new-password" '+pwa);
-  const btn={login:'Log in',signup:'Sign up',forgot:'Send code',reset:'Set password and log in',newpw:'Save password and log in'}[m];
+  const btn={login:'Log in',signup:'Sign up',forgot:'Send email',reset:'Set password and log in',newpw:'Save password and log in'}[m];
   const alt=m==='login'?'<button type="button" class="btn ghost" data-act="auth-mode" data-v="signup">New here? Sign up</button>':'<button type="button" class="btn ghost" data-act="auth-mode" data-v="login">Back to log in</button>';
   return '<div class="gate">'+gateBackdrop('login',0)
    +'<section class="gate-card" aria-label="'+T[m]+'">'
