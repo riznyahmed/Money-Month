@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "Money Month",
-  "short_name": "Money Month",
+  "name": "Monthra",
+  "short_name": "Monthra",
   "description": "A simple monthly budget: what is safe to spend, what is owed and what is saved.",
   "lang": "en-GB",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F8F4F5",
-  "theme_color": "#8C2F4B",
+  "background_color": "#F3F7F8",
+  "theme_color": "#0E7C86",
   "categories": [
     "finance",
     "productivity"
