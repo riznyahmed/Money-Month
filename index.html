@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F3F7F8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fatWOfS40zCngB6tpyTnjLpFCJfEmTbjhdXxbBtvsxc=' 'sha256-Ixi9IYpCU4KtyxfH0Fi2gncMDMx9l/4q6OuoJ4LKfr4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fatWOfS40zCngB6tpyTnjLpFCJfEmTbjhdXxbBtvsxc=' 'sha256-WyiG8A/23Roojz/8gB5wB/UL4WVExRxSgBm96rygtuc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -608,7 +608,7 @@ html[data-size="large"] .side{height:calc(100vh/1.15)}
 .more-card .more-i.danger-i .mi-ic{background:var(--bad-soft);color:var(--bad)}
 .more-card .more-i.danger-i .mi-ic .ico{color:var(--bad)}
 .more-card .more-i.danger-i small{color:var(--muted)}
-.more-user{cursor:default;background:var(--surface2)!important}
+.more-user{cursor:pointer;background:var(--surface2)!important}
 .more-user .usr-av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--hero-b),var(--brand))}
 
 /* app feel: no grey tap flash, no accidental text selection on controls, press feedback, no pull-to-refresh bounce */
@@ -1044,7 +1044,7 @@ const monthlyCost=s=>s.trial?0:s.freq==='annual'?s.amount/12:s.freq==='weekly'?s
 
 /* ---------- state ---------- */
 /* shown in the app (More menu and page footer). Change this date whenever a new version is published. */
-const APP_VERSION='23.12.2026-21:05 SLST',APP_VERSION_LONG='23 December 2026, 21:05 SLST';
+const APP_VERSION='23.12.2026-21:30 SLST',APP_VERSION_LONG='23 December 2026, 21:30 SLST';
 const verLine=()=>'Monthra \u00b7 Version '+APP_VERSION,byLine='Monthra by Rosnee Ahamed Kariapper';
 /* Privacy policy and Terms of use. Put a contact email between the quotes before you share the app publicly. */
 const CONTACT_EMAIL='',LEGAL_DATE='23 December 2026';
@@ -1468,12 +1468,12 @@ function moreSheet(){
   const tab=(v,t,ic)=>row('data-act="tab" data-v="'+v+'"',ic,t);
   const grp=(h,rows)=>'<section class="more-g"><h3 class="more-h">'+h+'</h3><div class="more-card">'+rows+'</div></section>';
   const n=displayLabel(); const acct=isGuest()
-    ?'<div class="more-i more-user"><i class="usr-av" aria-hidden="true">'+avInner(n)+'</i><span>'+esc(n)+'<small>'+(n==='Guest'?'':'Guest · ')+'Saved on this device only</small></span></div>'
+    ?'<button class="more-i more-user" data-act="profile"><i class="usr-av" aria-hidden="true">'+avInner(n)+'</i><span>'+esc(n)+'<small>'+(n==='Guest'?'':'Guest · ')+'Saved on this device only</small></span>'+chev+'</button>'
      +row('data-act="guest-signup"','user','Create account','Keep your budget online and open it on any device')
      +row('data-act="logout" data-arm="Tap again to exit. The guest budget on this device will be cleared"','out','Exit guest mode','Clears the guest budget from this device','danger-i')
     :n
-    ?'<div class="more-i more-user"><i class="usr-av" aria-hidden="true">'+avInner(n)+'</i><span>'+esc(n)+'<small'+(cloudOn()?' class="sync-s" data-sync data-act="sync-now" data-state="'+(ui.sync||'ok')+'">'+esc(syncText()):'>Logged in on this device')+'</small></span></div>'
-     +row('data-act="pw-open"','key','Change password','For '+esc(n))
+    ?'<button class="more-i more-user" data-act="profile"><i class="usr-av" aria-hidden="true">'+avInner(n)+'</i><span>'+esc(n)+'<small'+(cloudOn()?' class="sync-s" data-sync data-act="sync-now" data-state="'+(ui.sync||'ok')+'">'+esc(syncText()):'>Logged in on this device')+'</small></span>'+chev+'</button>'
+     +row('data-act="pw-open"','key','Change password','Choose a new password')
      +row('data-act="logout"','out','Log out','Your numbers are hidden until you log in again','danger-i')
     :row('data-act="logout"','user','Log in','Show your own budget');
   return head('More')
@@ -1481,7 +1481,7 @@ function moreSheet(){
    +'<button class="more-search" data-act="cmd">'+ico('search',18)+'<span>Search pages and actions</span></button>'
    +grp('Money',tab('budget','Budget','budget')+(navShow('goals')?tab('goals','Savings goals','goals'):'')+(navShow('rp')?tab('rp','Money owed','swap'):'')+(navShow('subs')?tab('subs','Subscriptions','repeat'):'')+(navShow('accounts')?tab('accounts','Bank accounts','bank'):'')+(toolsHidden()?row('data-act="tools-show"','plus','Show more tools','Savings goals, money owed, subscriptions, bank accounts'):toolsShown()?row('data-act="tools-hide"','minus','Show fewer tools','Hide the ones you are not using'):''))
    +grp('Reports',tab('statement','Statement','doc')+tab('fx','Currency converter','globe')+tab('terms','Word meanings','book'))
-   +grp('Settings and data',row('data-act="settings"','gear','Budget and limits','Your monthly budget and spending limits per category')+row('data-act="data"','doc','Backup and data','Download, restore and reminders')+row('data-act="legal" data-v="privacy"','doc','Privacy policy','What Monthra keeps and who can see it')+row('data-act="legal" data-v="terms"','doc','Terms of use','The rules for using Monthra')+row('data-act="theme"','palette','Appearance','Light or dark, text size')+row('data-act="help"','help','How to use'))    +grp('Account',row('data-act="profile"','user','Profile','Name, email, phone, region and currency')+acct)
+   +grp('Settings and data',row('data-act="settings"','gear','Budget and limits','Your monthly budget and spending limits per category')+row('data-act="data"','doc','Backup and data','Download, restore and reminders')+row('data-act="legal" data-v="privacy"','doc','Privacy policy','What Monthra keeps and who can see it')+row('data-act="legal" data-v="terms"','doc','Terms of use','The rules for using Monthra')+row('data-act="theme"','palette','Appearance','Light or dark, text size')+row('data-act="help"','help','How to use'))    +grp('Account',acct)
    +'<p class="foot ver-more"><strong>'+esc(verLine())+'</strong><br>'+esc(byLine)+'<br>Latest update: '+esc(APP_VERSION_LONG)+'</p>'
    +'</div>';
 }
@@ -3604,10 +3604,18 @@ function sessFrom(j,name){
 async function cloudToken(){
   const s=cloudSess();if(!s)return {none:true};
   if(s.exp-Date.now()>60000)return {tok:s.access};
-  const r=await sb('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.refresh}});
-  if(r.ok&&r.json&&r.json.access_token){const n=sessFrom(r.json,s.name);n.uid=n.uid||s.uid;n.email=n.email||s.email;setCloudSess(n);return {tok:n.access}}
-  if(r.offline||r.status>=500||r.status===429)return {offline:true};
-  return {expired:true};
+  /* one refresh at a time across every open copy of the app (browser tab and installed app share the same login) */
+  const run=async()=>{
+    const c=cloudSess();if(!c)return {none:true};
+    if(c.exp-Date.now()>60000)return {tok:c.access};
+    const r=await sb('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:c.refresh}});
+    if(r.ok&&r.json&&r.json.access_token){const n=sessFrom(r.json,c.name);n.uid=n.uid||c.uid;n.email=n.email||c.email;setCloudSess(n);return {tok:n.access}}
+    if(r.offline||r.status>=500||r.status===429)return {offline:true};
+    const d=cloudSess();
+    if(d&&d.refresh!==c.refresh&&d.exp-Date.now()>60000)return {tok:d.access};
+    return {expired:true};
+  };
+  return (navigator.locks&&navigator.locks.request)?navigator.locks.request('monthra-refresh',run):run();
 }
 /* ----- sync state ----- */
 const SY={timer:null,busy:false,again:false,pull:0,loading:false};
