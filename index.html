@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F3F7F8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fatWOfS40zCngB6tpyTnjLpFCJfEmTbjhdXxbBtvsxc=' 'sha256-tAOFvfgb2Thktf9kr0FpUsUm6PQCSeAWYMXwiZYP5+Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fatWOfS40zCngB6tpyTnjLpFCJfEmTbjhdXxbBtvsxc=' 'sha256-wwZR4kHOZ2yDrNgOrAHKAwjEZ2HRkFI+Q9jefN1ZGC4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -35,7 +35,7 @@
 :root{
   --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --bg:#F3F7F8; --surface:#FFFFFF; --surface2:#E9F1F2; --ink:#16262B; --muted:#52666C; --line:#DCE7E8;
-  --brand:#0E7C86; --brand-ink:#0A5F68; --brand-soft:#DCF1F2; --on-brand:#FFFFFF;
+  --brand:#0E7C86; --brand-ink:#0A5F68; --brand-soft:#DCF1F2; --on-brand:#FFFFFF; --brand-rgb:14,124,134;
   --accent:#2E7D3A; --accent-ink:#1F6129;
   --warn:#9A5A00; --warn-soft:#FBEBC6; --bad:#B92828; --bad-soft:#FBE1DD; --good-soft:#E1F1E3;
   --gold:#B8860B; --gold-ink:#8A6A12;
@@ -63,6 +63,21 @@
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
   --k0:#62C277; --k1:#F29B66; --k2:#6AAEE8; --k3:#B093EC; --k4:#EE7DB4; --k5:#DDB94A; --k6:#EE857F; --k7:#4CC4B8; --k8:#B09C85; --k9:#8DA0F5; --k10:#E39AC0; --k11:#5CC2B5; --k12:#E0955F; --k13:#9FB1D8; --k14:#A3B0A6;
   color-scheme:dark}
+/* optional accent colours (Appearance). The default teal needs no rule. Neutral colours and the green / amber / red meanings never change. */
+:root[data-palette="ocean"]{--brand:#1D5FB5;--brand-ink:#164A8F;--brand-soft:#DEEAFB;--on-brand:#FFFFFF;--hero-a:#0E3A73;--hero-b:#124A8E;--hero-c:#1A5BA6;--brand-rgb:29,95,181;}
+:root[data-palette="ocean"][data-theme="dark"]{--brand:#6FA8FF;--brand-ink:#A9CBFF;--brand-soft:#14294A;--on-brand:#06203F;--hero-a:#123F7A;--hero-b:#17508F;--hero-c:#1E62A8;--brand-rgb:23,80,143;}
+@media (prefers-color-scheme:dark){:root[data-palette="ocean"]:not([data-theme="light"]):not([data-theme="dark"]){--brand:#6FA8FF;--brand-ink:#A9CBFF;--brand-soft:#14294A;--on-brand:#06203F;--hero-a:#123F7A;--hero-b:#17508F;--hero-c:#1E62A8;--brand-rgb:23,80,143;}}
+:root[data-palette="plum"]{--brand:#7B3FA0;--brand-ink:#5E2D7C;--brand-soft:#F0E4F7;--on-brand:#FFFFFF;--hero-a:#4A1D66;--hero-b:#5E2A7E;--hero-c:#74389A;--brand-rgb:123,63,160;}
+:root[data-palette="plum"][data-theme="dark"]{--brand:#C79BE8;--brand-ink:#E2C6F5;--brand-soft:#2E1A3A;--on-brand:#2A103B;--hero-a:#4A2A66;--hero-b:#5A3679;--hero-c:#6C428E;--brand-rgb:90,54,121;}
+@media (prefers-color-scheme:dark){:root[data-palette="plum"]:not([data-theme="light"]):not([data-theme="dark"]){--brand:#C79BE8;--brand-ink:#E2C6F5;--brand-soft:#2E1A3A;--on-brand:#2A103B;--hero-a:#4A2A66;--hero-b:#5A3679;--hero-c:#6C428E;--brand-rgb:90,54,121;}}
+:root[data-palette="graphite"]{--brand:#43566B;--brand-ink:#2F3F51;--brand-soft:#E3E9EF;--on-brand:#FFFFFF;--hero-a:#25313F;--hero-b:#2F3E50;--hero-c:#3A4C61;--brand-rgb:67,86,107;}
+:root[data-palette="graphite"][data-theme="dark"]{--brand:#9FB6CE;--brand-ink:#C8D8E8;--brand-soft:#1C2A38;--on-brand:#0F1B28;--hero-a:#2A3A4D;--hero-b:#344760;--hero-c:#3F5673;--brand-rgb:52,71,96;}
+@media (prefers-color-scheme:dark){:root[data-palette="graphite"]:not([data-theme="light"]):not([data-theme="dark"]){--brand:#9FB6CE;--brand-ink:#C8D8E8;--brand-soft:#1C2A38;--on-brand:#0F1B28;--hero-a:#2A3A4D;--hero-b:#344760;--hero-c:#3F5673;--brand-rgb:52,71,96;}}
+.news{margin:6px 0 10px;padding-left:20px;display:grid;gap:8px}
+.pals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pal{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer;text-align:left}
+.pal[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.pal .sw{display:flex;flex:none}.pal .sw i{width:22px;height:22px;border-radius:50%;border:2px solid var(--surface)}.pal .sw i+i{margin-left:-8px}
 .bn[aria-current="page"]{position:relative}
 .bn[aria-current="page"]::before{content:"";position:absolute;top:-6px;left:30%;right:30%;height:3px;border-radius:2px;background:var(--gold)}
 *{box-sizing:border-box}
@@ -131,7 +146,7 @@ h1,h2,h3,p{margin:0}
 .bad-t{color:var(--bad)}
 
 /* navy summary cards */
-.hero{--ink:#fff;--muted:rgba(255,255,255,.86);--line:rgba(255,255,255,.18);--surface:rgba(255,255,255,.1);--surface2:rgba(255,255,255,.1);--accent:#5EE0A8;--accent-ink:#8CF0C4;--good-soft:rgba(94,224,168,.16);--warn:#FFCB6B;--warn-soft:rgba(255,203,107,.16);--bad:#FF9A93;--bad-soft:rgba(255,123,114,.2);--brand:var(--hb);--brand-ink:var(--hb-ink);--brand-soft:var(--hb-soft);--on-brand:var(--hb-on);
+.hero{--ink:#fff;--muted:rgba(255,255,255,.86);--line:rgba(255,255,255,.18);--surface:rgba(255,255,255,.1);--surface2:rgba(255,255,255,.1);--accent:#5EE0A8;--accent-ink:#8CF0C4;--good-soft:rgba(94,224,168,.16);--warn:#FFCB6B;--warn-soft:rgba(255,203,107,.16);--bad:#FFB1AB;--bad-soft:rgba(255,123,114,.2);--brand:var(--hb);--brand-ink:var(--hb-ink);--brand-soft:var(--hb-soft);--on-brand:var(--hb-on);
   color:#fff;border-radius:20px;padding:22px;background:linear-gradient(135deg,var(--hero-a),var(--hero-b) 62%,var(--hero-c));display:grid;gap:14px;box-shadow:var(--shadow)}
 .hero.t-good{background-image:radial-gradient(560px 210px at 100% 0%,rgba(94,224,168,.28),transparent 66%),linear-gradient(135deg,var(--hero-a),var(--hero-b) 62%,var(--hero-c))}
 .hero.t-warn{background-image:radial-gradient(560px 210px at 100% 0%,rgba(255,203,107,.28),transparent 66%),linear-gradient(135deg,var(--hero-a),var(--hero-b) 62%,var(--hero-c))}
@@ -281,7 +296,7 @@ table.st tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
 .term{display:grid;gap:2px;padding:9px 0;border-top:1px solid var(--line)}
 .term b{font-weight:700}.term span{color:var(--muted);font-size:14px}
 .foot{color:var(--muted);font-size:12px;text-align:center;padding:26px 0 0}
-.foot .ver{font-size:11.5px;opacity:.85}
+.foot .ver{font-size:11.5px}
 .foot.ver-more{padding:14px 0 6px;line-height:1.6}
 .tick{display:flex;align-items:center;gap:8px;min-height:24px;font-size:13.5px;font-weight:600;cursor:pointer}
 .tick input{width:18px;height:18px;flex:none;margin:0}
@@ -411,7 +426,7 @@ body{font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 .hero.sit .why li{font-size:13px}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .tile{padding:12px 13px;min-width:0}
-.tile .l{font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
+.tile .l{font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
 .tile .v{font-size:18px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .tile .s{font-size:11px;line-height:1.35}
 .tile .tgo{display:block;position:absolute;right:10px;top:8px;font-size:15px;opacity:.6;margin:0}
@@ -501,7 +516,8 @@ button,.btn,.iconbtn,.bn,.nav-i{touch-action:manipulation}
 .lgd i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media(max-width:480px){.donutcard{justify-content:center}.donut{width:150px;height:150px}.donut-l{min-width:100%}}
 
-.tile .s2{font-size:11px;font-weight:700;color:#7CF0BE;margin-top:3px;line-height:1.3}
+.tile .s2{font-size:11px;font-weight:700;color:#B5F7DA;margin-top:3px;line-height:1.3}
+.hero .tile .l,.hero .tile .s{color:#fff}
 
 @media(max-width:480px){
   table.st.bt{min-width:0;width:100%;font-size:12px}
@@ -765,10 +781,10 @@ input.ro,input[readonly].ro{background:var(--surface2);color:var(--muted);cursor
 :root{--shadow:0 1px 2px rgba(10,40,45,.05),0 6px 14px -4px rgba(10,40,45,.06),0 22px 44px -12px rgba(10,40,45,.10)}
 :root[data-theme="dark"]{--shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px -10px rgba(0,0,0,.6)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px -10px rgba(0,0,0,.6)}}
-body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(1000px 460px at 92% -10%,rgba(184,134,11,.07),transparent 62%),radial-gradient(900px 520px at -8% 4%,rgba(14,124,134,.08),transparent 60%);background-attachment:fixed}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background-image:radial-gradient(1000px 460px at 92% -10%,rgba(184,134,11,.07),transparent 62%),radial-gradient(900px 520px at -8% 4%,rgba(var(--brand-rgb),.08),transparent 60%);background-attachment:fixed}
 .card{border-radius:18px;transition:box-shadow .25s ease}
 .card h2,.top h1,.panel-head h2{letter-spacing:-.02em}
-.btn{border-radius:12px;background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 8px 18px -8px rgba(14,124,134,.6);transition:transform .15s ease,box-shadow .2s ease,filter .2s ease}
+.btn{border-radius:12px;background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 8px 18px -8px rgba(var(--brand-rgb),.6);transition:transform .15s ease,box-shadow .2s ease,filter .2s ease}
 .btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(1px)}
 .btn.ghost{background-image:none;box-shadow:none}.btn.ghost:hover{background:var(--surface2);filter:none}
 .hero{position:relative;isolation:isolate;border:1px solid rgba(243,219,146,.2);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 26px 50px -22px rgba(8,60,68,.55)}
@@ -794,6 +810,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
 .fx-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .tile2{background:var(--surface2);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
 @media (max-width:560px){.fx-pair{grid-template-columns:minmax(0,1fr)}.fx-swap{justify-self:center;transform:rotate(90deg)}}
+.iconbtn.spin svg{animation:rspin .8s linear infinite}@keyframes rspin{to{transform:rotate(360deg)}}
 .usr-btn{border:0;cursor:pointer;font:inherit;color:inherit;padding:0}.usr-btn:hover{filter:brightness(1.1)}
 .usr-av{overflow:hidden}.usr-av img{width:100%;height:100%;object-fit:cover;display:block}
 .pf-head{display:flex;align-items:center;gap:14px}.pf-av{width:72px;height:72px;font-size:28px;margin:0}
@@ -1044,7 +1061,7 @@ const monthlyCost=s=>s.trial?0:s.freq==='annual'?s.amount/12:s.freq==='weekly'?s
 
 /* ---------- state ---------- */
 /* shown in the app (More menu and page footer). Change this date whenever a new version is published. */
-const APP_VERSION='23.12.2026-21:48 SLST',APP_VERSION_LONG='23 December 2026, 21:48 SLST';
+const APP_VERSION='23.12.2026-23:18 SLST',APP_VERSION_LONG='23 December 2026, 23:18 SLST';
 const verLine=()=>'Monthra \u00b7 Version '+APP_VERSION,byLine='Monthra by Rosnee Ahamed Kariapper';
 /* Privacy policy and Terms of use. Put a contact email between the quotes before you share the app publicly. */
 const CONTACT_EMAIL='',LEGAL_DATE='23 December 2026';
@@ -1353,6 +1370,7 @@ const ICON={
   plan:'<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/>',
   goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   swap:'<path d="M7 7h12l-3-3"/><path d="M17 17H5l3 3"/>',
+  refresh:'<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/>',
   repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
   bank:'<path d="M3 10 12 4l9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8"/><path d="M3 20h18"/>',
   doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>',
@@ -1392,6 +1410,7 @@ function cmdItems(){
   NAV.forEach(g=>g[1].forEach(i=>it.push({t:i[1],s:'Go to',ic:i[2],seq:[['tab',i[0]]]})));
   it.push({t:'My plan: this month',s:'Go to',ic:'plan',seq:[['tab','plan'],['pv','month']]},{t:'My plan: all payments',s:'Go to',ic:'plan',seq:[['tab','plan'],['pv','sched']]},{t:'My plan: month by month',s:'Go to',ic:'plan',seq:[['tab','plan'],['pv','road']]},{t:'My plan: edit plan',s:'Go to',ic:'plan',seq:[['tab','plan'],['pv','edit']]});
   it.push({t:'Add a payment or income',s:'Action',ic:'plus',seq:[['add']]},{t:'Add a card, loan, lease, seettu or bill to My plan',s:'Action',ic:'plus',seq:[['add-pay']]},{t:'Go to the current month',s:'Action',ic:'list',seq:[['month-today']]},{t:'Hide or show amounts',s:'Action',ic:'eye',seq:[['privacy']]},{t:'Appearance and themes',s:'Action',ic:'palette',seq:[['theme']]},{t:'Backup and data (download, restore)',s:'Action',ic:'doc',seq:[['data']]},{t:'Privacy policy',s:'Action',ic:'doc',seq:[['legal','privacy']]},{t:'Terms of use',s:'Action',ic:'doc',seq:[['legal','terms']]},{t:'Change password',s:'Action',ic:'key',seq:[['pw-open']]},{t:'Log out (switch user)',s:'Action',ic:'out',seq:[['logout']]},{t:'Budget and limits',s:'Action',ic:'gear',seq:[['settings']]},{t:'Profile: name, email, phone, region, currency',s:'Action',ic:'user',seq:[['profile']]},{t:'Collapse or expand the side menu',s:'Action',ic:'panel',seq:[['side-toggle']]},{t:'How to use',s:'Action',ic:'help',seq:[['help']]});
+  if(cloudOn()&&cloudSess()&&userName()&&!isGuest())it.push({t:'Refresh from your online account',s:'Action',ic:'refresh',seq:[['refresh-now']]});
   return it;
 }
 function cmdFilter(q){
@@ -1456,7 +1475,7 @@ function topbar(){
   const pg=PAGE[ui.tab]||['Monthra',''];
   const month=showMonth?'<div class="month"><button class="iconbtn" data-act="month-prev" aria-label="Previous month">‹</button><span class="label">'+esc(monthName(ui.month))+'</span>'+'<button class="iconbtn" data-act="month-next" aria-label="Next month">›</button>'+(ui.month===curYM()?'<span class="tag">This month</span>':'')+'</div>':'';
   const ov=ui.tab==='overview';
-  return '<header class="top"><div class="top-l"><div>'+(ov?'<div class="brand top-brand"><span class="logo"></span><span class="brand-t"><span class="wm"><span class="wm-a">Month</span><span class="wm-b">ra</span></span></span></div>':'')+'<div'+(ov?' class="ov-ttl"':'')+'><h1>'+pg[0]+'</h1><p class="sub">'+pg[1]+'</p></div></div>'+month+'</div><div class="top-r"><button class="btn ghost hide-sm srch" data-act="cmd" title="Search pages and actions (Ctrl K)">'+ico('search',16)+'<span>Search</span><kbd>Ctrl K</kbd></button><button class="iconbtn show-sm" data-act="cmd" aria-label="Search" title="Search">'+ico('search',18)+'</button><button class="btn" data-act="add">'+ico('plus',16)+'<span>Add</span></button><button class="btn ghost hide-sm" data-act="tab" data-v="statement">'+ico('doc',16)+'<span>Statement</span></button><button class="iconbtn" data-act="privacy" aria-label="Hide or show amounts" title="Hide or show amounts" aria-pressed="'+!!(ui.theme&&ui.theme.priv)+'">'+ico((ui.theme&&ui.theme.priv)?'eyeoff':'eye',18)+'</button><button class="iconbtn hide-sm" data-act="theme" aria-label="Colours and theme" title="Colours and theme">'+ico('palette',18)+'</button><button class="iconbtn hide-sm" data-act="settings" aria-label="Budget and limits" title="Budget and limits">'+ico('gear',18)+'</button></div></header>';
+  return '<header class="top"><div class="top-l"><div>'+(ov?'<div class="brand top-brand"><span class="logo"></span><span class="brand-t"><span class="wm"><span class="wm-a">Month</span><span class="wm-b">ra</span></span></span></div>':'')+'<div'+(ov?' class="ov-ttl"':'')+'><h1>'+pg[0]+'</h1><p class="sub">'+pg[1]+'</p></div></div>'+month+'</div><div class="top-r"><button class="btn ghost hide-sm srch" data-act="cmd" title="Search pages and actions (Ctrl K)">'+ico('search',16)+'<span>Search</span><kbd>Ctrl K</kbd></button><button class="iconbtn show-sm" data-act="cmd" aria-label="Search" title="Search">'+ico('search',18)+'</button>'+(cloudOn()&&cloudSess()&&userName()&&!isGuest()?'<button class="iconbtn" data-act="refresh-now" aria-label="Refresh from your online account" title="Refresh from your online account">'+ico('refresh',18)+'</button>':'')+'<button class="btn" data-act="add">'+ico('plus',16)+'<span>Add</span></button><button class="btn ghost hide-sm" data-act="tab" data-v="statement">'+ico('doc',16)+'<span>Statement</span></button><button class="iconbtn" data-act="privacy" aria-label="Hide or show amounts" title="Hide or show amounts" aria-pressed="'+!!(ui.theme&&ui.theme.priv)+'">'+ico((ui.theme&&ui.theme.priv)?'eyeoff':'eye',18)+'</button><button class="iconbtn hide-sm" data-act="theme" aria-label="Colours and theme" title="Colours and theme">'+ico('palette',18)+'</button><button class="iconbtn hide-sm" data-act="settings" aria-label="Budget and limits" title="Budget and limits">'+ico('gear',18)+'</button></div></header>';
 }
 function bottomNav(){
   const it=(v,l,ic)=>'<button class="bn" data-act="tab" data-v="'+v+'"'+(ui.tab===v?' aria-current="page"':'')+'>'+ico(ic,22)+'<span>'+l+'</span></button>';
@@ -1481,25 +1500,28 @@ function moreSheet(){
    +'<button class="more-search" data-act="cmd">'+ico('search',18)+'<span>Search pages and actions</span></button>'
    +grp('Money',tab('budget','Budget','budget')+(navShow('goals')?tab('goals','Savings goals','goals'):'')+(navShow('rp')?tab('rp','Money owed','swap'):'')+(navShow('subs')?tab('subs','Subscriptions','repeat'):'')+(navShow('accounts')?tab('accounts','Bank accounts','bank'):'')+(toolsHidden()?row('data-act="tools-show"','plus','Show more tools','Savings goals, money owed, subscriptions, bank accounts'):toolsShown()?row('data-act="tools-hide"','minus','Show fewer tools','Hide the ones you are not using'):''))
    +grp('Reports',tab('statement','Statement','doc')+tab('fx','Currency converter','globe')+tab('terms','Word meanings','book'))
-   +grp('Settings and data',row('data-act="settings"','gear','Budget and limits','Your monthly budget and spending limits per category')+row('data-act="data"','doc','Backup and data','Download, restore and reminders')+row('data-act="legal" data-v="privacy"','doc','Privacy policy','What Monthra keeps and who can see it')+row('data-act="legal" data-v="terms"','doc','Terms of use','The rules for using Monthra')+row('data-act="theme"','palette','Appearance','Light or dark, text size')+row('data-act="help"','help','How to use'))    +grp('Account',acct)
+   +grp('Settings and data',row('data-act="settings"','gear','Budget and limits','Your monthly budget and spending limits per category')+row('data-act="data"','doc','Backup and data','Download, restore and reminders')+row('data-act="theme"','palette','Appearance','Light or dark, text size')+row('data-act="help"','help','How to use'))    +grp('Account',acct)
    +'<p class="foot ver-more"><strong>'+esc(verLine())+'</strong><br>'+esc(byLine)+'<br>Latest update: '+esc(APP_VERSION_LONG)+'</p>'
    +'</div>';
 }
+/* accent colours: id, name and three sample colours for the picker */
+const PALS=[['teal','Deep teal','#0E7C86','#0A5C64','#B8860B'],['ocean','Ocean blue','#1D5FB5','#124A8E','#B8860B'],['plum','Plum','#7B3FA0','#5E2A7E','#B8860B'],['graphite','Graphite','#43566B','#2F3E50','#B8860B']],PAL_IDS=PALS.map(p=>p[0]);
 function loadTheme(){
-  try{const t=JSON.parse(localStorage.getItem('monthra-theme')||'null');if(t){return{palette:'burgundy',mode:['auto','light','dark'].indexOf(t.mode)>-1?t.mode:'light',size:['compact','large'].indexOf(t.size)>-1?t.size:'normal',priv:!!t.priv}}}catch(e){}
-  return{palette:'burgundy',mode:'light',size:'normal',priv:false};
+  try{const t=JSON.parse(localStorage.getItem('monthra-theme')||'null');if(t){return{palette:PAL_IDS.indexOf(t.palette)>-1?t.palette:'teal',mode:['auto','light','dark'].indexOf(t.mode)>-1?t.mode:'light',size:['compact','large'].indexOf(t.size)>-1?t.size:'normal',priv:!!t.priv}}}catch(e){}
+  return{palette:'teal',mode:'light',size:'normal',priv:false};
 }
 function saveTheme(){try{localStorage.setItem('monthra-theme',JSON.stringify(ui.theme))}catch(e){}}
 function applyTheme(){
-  const r=document.documentElement,t=ui.theme||{palette:'burgundy',mode:'light'};
+  const r=document.documentElement,t=ui.theme||{palette:'teal',mode:'light'};
   if(t.mode==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t.mode);
+  if(t.palette&&t.palette!=='teal'&&PAL_IDS.indexOf(t.palette)>-1)r.setAttribute('data-palette',t.palette);else r.removeAttribute('data-palette');
   r.setAttribute('data-size',['compact','large'].indexOf(t.size)>-1?t.size:'normal');r.setAttribute('data-private',t.priv?'1':'0');
   try{const c=getComputedStyle(r).getPropertyValue('--bg').trim(),m=document.querySelector('meta[name="theme-color"]');if(c&&m)m.setAttribute('content',c)}catch(e){}
 }
 function themeSheet(){
-  const t=ui.theme||{palette:'burgundy',mode:'light'};
+  const t=ui.theme||{palette:'teal',mode:'light'};
   return head('Appearance')
-   +'<div class="field"><label>Colours</label></div><div class="card" style="display:flex;align-items:center;gap:12px;padding:12px"><span style="display:flex"><i style="width:26px;height:26px;border-radius:50%;background:#0E7C86;border:2px solid var(--surface)"></i><i style="width:26px;height:26px;border-radius:50%;background:#0A5C64;border:2px solid var(--surface);margin-left:-8px"></i><i style="width:26px;height:26px;border-radius:50%;background:#B8860B;border:2px solid var(--surface);margin-left:-8px"></i></span><span><b>Deep teal with a touch of gold</b><br><span class="small muted">One fresh theme in light and dark.</span></span></div>'
+   +'<div class="field"><label>Colours</label></div><div class="pals" role="group" aria-label="Colours">'+PALS.map(p=>'<button type="button" class="pal" data-act="set-palette" data-v="'+p[0]+'" aria-pressed="'+((t.palette||'teal')===p[0])+'"><span class="sw"><i style="background:'+p[2]+'"></i><i style="background:'+p[3]+'"></i><i style="background:'+p[4]+'"></i></span><span>'+p[1]+'</span></button>').join('')+'</div>'
    +'<div class="field"><label>Light or dark</label></div><div class="seg2" role="group" aria-label="Light or dark">'+[['auto','Match my device'],['light','Light'],['dark','Dark']].map(m=>'<button data-act="set-mode" data-v="'+m[0]+'" aria-pressed="'+(t.mode===m[0])+'">'+m[1]+'</button>').join('')+'</div>'
    +'<div class="field"><label>Display size</label></div><div class="seg2" role="group" aria-label="Display size">'+[['compact','Compact'],['normal','Standard'],['large','Large']].map(m=>'<button data-act="set-size" data-v="'+m[0]+'" aria-pressed="'+((t.size||'normal')===m[0])+'">'+m[1]+'</button>').join('')+'</div>'
    +'<div class="field"><label>Side menu</label></div><div class="seg2" role="group" aria-label="Side menu">'+[['0','Expanded'],['1','Collapsed']].map(m=>'<button data-act="side-set" data-v="'+m[0]+'" aria-pressed="'+((sideCollapsed()?'1':'0')===m[0])+'">'+m[1]+'</button>').join('')+'</div>'
@@ -2404,7 +2426,7 @@ function planChecks(){
     else if(cy<=tgt)out.push({tone:'good',text:'Your credit cards are paid off by '+monthName(cy)+', on or before your goal of '+monthName(tgt)+'.'});
     else{const nd=cardPoolNeeded(tgt);out.push({tone:'warn',text:'Your credit cards will be paid off in '+monthName(cy)+', after your goal of '+monthName(tgt)+'.'+(nd?' You would need about '+money(nd)+' a month in total to reach the goal.':'')})}
     const kc=mDiff(curYM(),cy);
-    if(kc>=0&&kc<60){const gain=rows[kc+1].free-rows[kc].free;if(gain>0.5)out.push({tone:'info',text:'After the cards are paid off, you have '+money(gain)+' more to spend every month.'})}
+    if(kc>=0&&kc<60){const gain=items.filter(i=>i.type==='card').reduce((s,i)=>s+(+i.pay||0),0)+(+S.profile.extraPay||0);if(gain>0.5)out.push({tone:'info',text:'After the cards are paid off, you have '+money(gain)+' more to spend every month.'})}
   }
   items.filter(i=>payGoal(i)).forEach(i=>{const g=payGoal(i),e=endYM(i),be=baseEndYM(i),d=(e&&be)?mDiff(e,be):0;if(e&&e>=curYM())out.push({tone:'good',text:'Goal: '+i.name+' is finished by '+monthName(e)+(d>0?', '+d+' month'+(d>1?'s':'')+' sooner than planned':'')+', paying '+money(g.pay)+' a month.'})});
   const lim=+P.bnplLimit||0,inUse=bnplInUse();
@@ -3264,7 +3286,6 @@ function backupStage(){
   }
   return day>=bkSecondDay(ym)?2:1;
 }
-function backupDue(){return backupStage()>0}
 function bkSnoozeTo(){
   const t=today(),ym=t.slice(0,7),second=ym+'-'+String(bkSecondDay(ym)).padStart(2,'0');
   const d=parseISO(t);d.setDate(d.getDate()+5);const five=iso(d);
@@ -3277,11 +3298,12 @@ function backupBannerHtml(){
   if(bs)h+='<div class="banner"><span><b>'+(bs===2?'Second reminder: your monthly backup is still due.':'Time for your monthly backup.')+'</b> It takes 5 seconds and protects your records. '+esc(lastBackupText())+'.</span><span class="btns"><button class="btn small" data-act="backup">Back up now</button><button class="btn ghost small" data-act="ics">Add calendar reminders</button><button class="btn ghost small" data-act="snooze-backup">Remind me in 5 days</button></span></div>';
   return h;
 }
+function icsEnd(d){const p=d.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+1)).toISOString().slice(0,10).replace(/-/g,'')}
 function reminderIcs(){
   const t=today(),ym=t.slice(0,7),day=+t.slice(8),n1=day<=25?ym:addM(ym,1),n2ym=day<=bkSecondDay(ym)?ym:addM(ym,1);
   const d1=n1+'-25',d2=n2ym+'-'+String(bkSecondDay(n2ym)).padStart(2,'0');
   const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
-  const ev=(uid,date,rule,title)=>['BEGIN:VEVENT','UID:monthra-backup-'+uid+'-'+Date.now()+'@local','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+date.replace(/-/g,''),'RRULE:'+rule,'SUMMARY:'+title,'DESCRIPTION:Open Monthra, then Backup and data, then Download backup. Keep a copy somewhere safe.','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title,'TRIGGER:-PT0M','END:VALARM','END:VEVENT'];
+  const ev=(uid,date,rule,title)=>['BEGIN:VEVENT','UID:monthra-backup-'+uid+'-'+Date.now()+'@local','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+date.replace(/-/g,''),'DTEND;VALUE=DATE:'+icsEnd(date),'RRULE:'+rule,'SUMMARY:'+title,'DESCRIPTION:Open Monthra, then Backup and data, then Download backup. Keep a copy somewhere safe.','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title,'TRIGGER:-PT0M','END:VALARM','END:VEVENT'];
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Monthra//Backup reminder//EN']
     .concat(ev('first',d1,'FREQ=MONTHLY;BYMONTHDAY=25','Back up Monthra (1st reminder)'))
     .concat(ev('second',d2,'FREQ=MONTHLY;BYMONTHDAY=28,29,30;BYSETPOS=-1','Back up Monthra (2nd reminder)'))
@@ -3357,7 +3379,7 @@ function renderSheet(){
   const appEl=document.getElementById('app');
   if(!ui.sheet){el.hidden=true;el.innerHTML='';if(appEl)appEl.inert=!!document.getElementById('legal-gate');const lg0=document.getElementById('legal-gate');if(lg0)lg0.inert=false;return}
   const k=ui.sheet.kind,d=ui.sheet.data||{};let h='';
-  if(k==='custom')h=customSheet();else if(k==='help')h=helpSheet();else if(k==='tour')h=tourSheet();else if(k==='cloud')h=cloudSheet();else if(k==='credit')h=creditSheet(d);else if(k==='more')h=moreSheet();else if(k==='theme')h=themeSheet();else if(k==='tx')h=txSheet(d);else if(k==='item')h=itemSheet(d);else if(k==='rp')h=rpSheet(d);else if(k==='goal')h=goalSheet(d);else if(k==='goalpay')h=goalPaySheet(d);else if(k==='settle')h=settleSheet(d);else if(k==='planset')h=plansetSheet();else if(k==='choose')h=chooseSheet();else if(k==='profile')h=profileSheet();else if(k==='sub')h=subSheet(d);else if(k==='acc')h=accSheet(d);else if(k==='tile')h=tileSheet(d);else if(k==='cmd')h=cmdSheet();else if(k==='data')h=dataSheet();else if(k==='pw')h=pwSheet();else if(k==='inst')h=instSheet(d);else if(k==='payday')h=paydaySheet();else if(k==='legal')h=legalSheet(d);else h=settingsSheet();
+  if(k==='custom')h=customSheet();else if(k==='help')h=helpSheet();else if(k==='tour')h=tourSheet();else if(k==='cloud')h=cloudSheet();else if(k==='credit')h=creditSheet(d);else if(k==='more')h=moreSheet();else if(k==='theme')h=themeSheet();else if(k==='tx')h=txSheet(d);else if(k==='item')h=itemSheet(d);else if(k==='rp')h=rpSheet(d);else if(k==='goal')h=goalSheet(d);else if(k==='goalpay')h=goalPaySheet(d);else if(k==='settle')h=settleSheet(d);else if(k==='planset')h=plansetSheet();else if(k==='choose')h=chooseSheet();else if(k==='profile')h=profileSheet();else if(k==='sub')h=subSheet(d);else if(k==='acc')h=accSheet(d);else if(k==='tile')h=tileSheet(d);else if(k==='cmd')h=cmdSheet();else if(k==='data')h=dataSheet();else if(k==='pw')h=pwSheet();else if(k==='inst')h=instSheet(d);else if(k==='payday')h=paydaySheet();else if(k==='legal')h=legalSheet(d);else if(k==='news')h=newsSheet();else h=settingsSheet();
   el.innerHTML='<div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">'+h+'</div>';el.hidden=false;addInfoIcons(el);blurAmounts(el);
   const first=el.querySelector('textarea,input:not([type=radio]),select');if(first&&k!=='settings'&&!(d.id))first.focus();
   /* keep the keyboard and screen reader inside the open pop-up: the page behind is switched off until it closes */
@@ -3599,7 +3621,7 @@ function sbErr(r,fb){
 }
 function sessFrom(j,name){
   const u=j.user||{};
-  return {access:j.access_token,refresh:j.refresh_token,exp:j.expires_at?j.expires_at*1000:Date.now()+(j.expires_in||3600)*1000,uid:u.id,email:String(u.email||'').toLowerCase(),name:name||(u.user_metadata&&u.user_metadata.name)||String(u.email||'').split('@')[0]};
+  return {access:j.access_token,refresh:j.refresh_token,exp:j.expires_at?j.expires_at*1000:Date.now()+(j.expires_in||3600)*1000,uid:u.id,email:String(u.email||'').toLowerCase(),name:name||(u.user_metadata&&u.user_metadata.name)||String(u.email||'').split('@')[0],legal:String((u.user_metadata&&u.user_metadata.legal)||'')};
 }
 async function cloudToken(){
   const s=cloudSess();if(!s)return {none:true};
@@ -3609,7 +3631,7 @@ async function cloudToken(){
     const c=cloudSess();if(!c)return {none:true};
     if(c.exp-Date.now()>60000)return {tok:c.access};
     const r=await sb('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:c.refresh}});
-    if(r.ok&&r.json&&r.json.access_token){const n=sessFrom(r.json,c.name);n.uid=n.uid||c.uid;n.email=n.email||c.email;setCloudSess(n);return {tok:n.access}}
+    if(r.ok&&r.json&&r.json.access_token){const n=sessFrom(r.json,c.name);n.uid=n.uid||c.uid;n.email=n.email||c.email;n.legal=n.legal||c.legal||'';setCloudSess(n);return {tok:n.access}}
     if(r.offline||r.status>=500||r.status===429)return {offline:true};
     const d=cloudSess();
     if(d&&d.refresh!==c.refresh&&d.exp-Date.now()>60000)return {tok:d.access};
@@ -3702,6 +3724,17 @@ async function cloudPull(){
   if(r==='adopted'||r==='adopted-conflict'||r==='merged')reloadState(true);
   if(r==='merged')toast('Changes from your other device were combined with the ones you made here.',6000);
 }
+async function cloudRefresh(){
+  if(!cloudOn()||!cloudSess()||!userName()||isGuest()){toast('Refresh works when you are logged in to an online account.');return}
+  if(SY.busy){toast('Saving now. Try again in a moment.');return}
+  const bs=[...document.querySelectorAll('[data-act="refresh-now"]')];bs.forEach(b=>{b.classList.add('spin');b.disabled=true});
+  SY.pull=Date.now();let r;
+  try{r=await cloudReconcile(false)}catch(e){r='error'}
+  bs.forEach(b=>{b.classList.remove('spin');b.disabled=false});
+  if(r==='adopted'||r==='adopted-conflict'||r==='merged')reloadState(true);
+  const m={adopted:'Updated from your other device.','adopted-conflict':'Updated from your other device.',merged:'Changes from your other device were combined with the ones you made here.',offline:'No internet. Showing what is saved on this device.',expired:'Your online login has expired. Open More and tap the status under your name to log in again.',error:'Could not refresh. Please try again.'};
+  toast(m[r]||'Already up to date.',r==='merged'?6000:3000);
+}
 async function cloudEnter(sess){
   setCloudSess(sess);
   const a=accGet();a[slugOf(sess.email)]={name:sess.name,email:sess.email,uid:sess.uid,cloud:true,created:today()};accSet(a);
@@ -3736,7 +3769,7 @@ async function cloudSubmit(btn,lab){
     if(pw.length<8)return fail('Choose a password with at least 8 characters.');
     if(pw!==pw2)return fail('The two passwords do not match.');
     legalAccept();
-    const r=await sb('/auth/v1/signup',{method:'POST',body:{email:email,password:pw,data:{name:name}}});
+    const r=await sb('/auth/v1/signup',{method:'POST',body:{email:email,password:pw,data:{name:name,legal:LEGAL_VER}}});
     if(!r.ok)return fail(sbErr(r,'Sign up did not work. Please try again.'));
     const j=r.json||{};
     if(j.access_token){return cloudEnter(sessFrom(j,name))}
@@ -4278,6 +4311,7 @@ document.addEventListener('click',e=>{
     case 'cloud-save':cloudSaveCfg();break;
     case 'cloud-disconnect':cloudDisconnect();break;
     case 'sync-now':if(ui.sync==='expired')leaveUser();else cloudPush();break;
+    case 'refresh-now':cloudRefresh();break;
     case 'pw-open':openSheet('pw');break;
     case 'pw-save':{if(cloudOn()&&cloudSess()){cloudPwSave().then(m=>{const e=$('#f-err');if(e){e.className=m?'bad-t small':'ok small';e.textContent=m||'Password changed.'}if(!m)setTimeout(()=>{if(ui.sheet&&ui.sheet.kind==='pw'){ui.sheet=null;renderSheet()}},900)});break}const m=pwSave();const e=$('#f-err');if(e){e.className=m?'bad-t small':'ok small';e.textContent=m||'Password changed.'}if(!m)setTimeout(()=>{if(ui.sheet&&ui.sheet.kind==='pw'){ui.sheet=null;renderSheet()}},900);break}
     case 'logout':leaveUser();break;
@@ -4313,6 +4347,7 @@ document.addEventListener('click',e=>{
     case 'more':openSheet('more');break;
     case 'theme':openSheet('theme');break;
     case 'set-mode':ui.theme.mode=b.dataset.v;saveTheme();applyTheme();renderSheet();break;
+    case 'set-palette':if(PAL_IDS.indexOf(b.dataset.v)>-1){ui.theme.palette=b.dataset.v;saveTheme();applyTheme();render();renderSheet()}break;
     case 'save-credit':{
       const lb1=limitLevels();
       const e=saveCredit(b);if(e)return setErr(e);
@@ -4589,7 +4624,7 @@ function legalSheet(d){
   const S1=(h,body)=>'<h3>'+h+'</h3>'+body;
   const privacy=
     S1('Who we are',`<p>Monthra is a personal budgeting app made by Rosnee Ahamed Kariapper ("we"). This page explains in plain words what the app keeps and who can see it.</p>`)
-   +S1('What Monthra keeps',`<p>Only what you type in: your salary, payments, cards, loans, savings goals, spending and notes. If you choose to, you can also add an email address, a phone number, a region, a currency and a profile photo. The phone number and photo are optional.</p>`)
+   +S1('What Monthra keeps',`<p>Only what you type in: your salary, payments, cards, loans, savings goals, spending and notes. It also keeps the date you agreed to these terms. If you choose to, you can also add an email address, a phone number, a region, a currency and a profile photo. The phone number and photo are optional.</p>`)
    +S1('Where it is kept',`<ul><li><b>On your device.</b> Everything is saved in your browser on your device. In guest mode it never leaves your device.</li><li><b>In an online account (optional).</b> If you create an online account, your budget, your profile and your sign-in email are also stored there, linked to your account, so you can use Monthra on more than one device. Each account can only reach its own data through the app. The database is run by us (it is provided by Supabase), so we can technically see stored data as its administrator. We use it only to run the app.</li><li><b>Passwords.</b> An online password is handled by the database service. It is never kept in the app in a readable form.</li></ul>`)
    +S1('Who else receives information',`<ul><li><b>Exchange rates.</b> When you open the currency converter, your device asks ExchangeRate-API (open.er-api.com) for today's rates. No budget figures or personal details are sent, but that service can see your device's internet address, as any website can.</li><li><b>Text style.</b> The app's fonts load from Google Fonts, so Google can see your internet address when the app opens.</li><li><b>Hosting.</b> The website that serves the app files, and your internet provider, can see that your device opened the app.</li><li><b>Online database.</b> Supabase provides the online database, and only receives your data if you create an online account.</li></ul><p>We do not sell your information, show adverts, or use analytics or tracking tools.</p>`)
    +S1('Your choices',`<ul><li>Download a backup or restore one at any time in Backup and data.</li><li>"Clear budget data" removes your figures from this device. Your profile stays until you change it.</li><li>Exiting guest mode clears the guest budget from the device.</li><li>Clearing your browser's site data removes everything saved on that device.</li><li>To close an online account and have its stored data removed, or to ask what is held about you, contact ${contact}.</li></ul>`)
@@ -4617,7 +4652,7 @@ function paymentsIcs(day){
   const cur=curYM(),td=today(),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const tx=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
   const alarm=(trig,txt)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx(txt),'TRIGGER:'+trig,'END:VALARM'];
-  const ev=(uid,date,title,desc,rule)=>['BEGIN:VEVENT','UID:monthra-pay-'+uid+'-'+Date.now()+'@local','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+date.replace(/-/g,'')]
+  const ev=(uid,date,title,desc,rule)=>['BEGIN:VEVENT','UID:monthra-pay-'+uid+'-'+Date.now()+'@local','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+date.replace(/-/g,''),'DTEND;VALUE=DATE:'+icsEnd(date)]
     .concat(rule?['RRULE:'+rule]:[]).concat(['SUMMARY:'+tx(title),'DESCRIPTION:'+tx(desc)]).concat(alarm('PT8H',title)).concat(rule?[]:alarm('-PT15H',title+' (tomorrow)')).concat(['END:VEVENT']);
   let first=cur+'-'+pad(day);if(first<td)first=addM(cur,1)+'-'+pad(day);
   let L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Monthra//Payment reminders//EN']
@@ -4652,12 +4687,57 @@ function cleanData(r){
 }
 /* ---------- agreeing to the Terms of use and Privacy policy (once per device; raise LEGAL_VER to ask everyone again) ---------- */
 const LEGAL_VER=LEGAL_DATE,LEGAL_KEY='monthra-legal';
-function legalOk(){try{const o=JSON.parse(localStorage.getItem(LEGAL_KEY)||'null');return !!o&&o.v===LEGAL_VER}catch(e){return false}}
+function legalOk(){
+  try{const o=JSON.parse(localStorage.getItem(LEGAL_KEY)||'null');if(o&&o.v===LEGAL_VER)return true}catch(e){}
+  if(userName()&&!isGuest()){const s=cloudSess();if(s&&s.legal===LEGAL_VER){legalAccept();return true}}   /* agreed on another device */
+  return false;
+}
 function legalAccept(){try{localStorage.setItem(LEGAL_KEY,JSON.stringify({v:LEGAL_VER,t:today()}))}catch(e){}}
 function legalTick(){return '<label class="tick"><input type="checkbox" id="u-legal"> I agree to the Terms of use and Privacy policy</label><p class="hint gate-hint" style="margin:0">Please read them first: '+legalPair()+'.</p>'}
+/* keep the agreement on the account itself (Supabase user data), so every device of the account knows it.
+   The budget data is not used for this: when two devices sync, the newer copy replaces the other's profile. */
+function legalRecord(){
+  const s=cloudSess();
+  if(!cloudOn()||!s||isGuest()||s.legal===LEGAL_VER||SY.legalBusy||Date.now()-(SY.legalTry||0)<60000)return;
+  SY.legalBusy=true;SY.legalTry=Date.now();
+  (async()=>{try{const t=await cloudToken();if(!t.tok)return;const r=await sb('/auth/v1/user',{method:'PUT',token:t.tok,body:{data:{legal:LEGAL_VER}}});if(r.ok){SY.legalTry=0;const c=cloudSess();if(c){c.legal=LEGAL_VER;setCloudSess(c)}}}catch(e){}finally{SY.legalBusy=false}})();
+}
+function legalStamp(){
+  if(!userName()||isGuest()||!ui.loaded||ui.opening)return;
+  legalRecord();
+}
+/* "Monthra has been updated" notice. Shown ONCE per device, to people who already use the app, the first time they open it after
+   a release that changes NEWS_ID. People on a brand-new device (or new users) are marked as up to date silently.
+   To announce an update: change NEWS_ID and rewrite NEWS. Leave both alone for small fixes and nobody is interrupted. */
+const NEWS_ID='2026-12-23',NEWS_KEY='monthra-news',NEWS=[
+  'New colours. Open More, then Appearance, to choose Deep teal, Ocean blue, Plum or Graphite.',
+  'A refresh button beside the search icon brings in changes from your other device straight away.',
+  'You agree to the Terms of use and Privacy policy once for your account, not on every device.',
+  'The credit card message now shows the right amount you free up each month once your cards are paid off.',
+  'Calendar reminder files now start and end on the correct day.'
+];
+function newsCheck(){
+  try{
+    if(!userName()){if(localStorage.getItem(NEWS_KEY)===null)localStorage.setItem(NEWS_KEY,NEWS_ID);return}   /* login screens: this device is already up to date */
+    if(ui.opening||!ui.loaded||ui.sheet||document.getElementById('legal-gate')||!(S.profile&&S.profile.setup))return;
+    const seen=localStorage.getItem(NEWS_KEY);
+    if(seen===NEWS_ID)return;
+    localStorage.setItem(NEWS_KEY,NEWS_ID);   /* marked as soon as it is shown, so it never repeats */
+    openSheet('news');
+  }catch(e){}
+}
+function newsSheet(){
+  return head('Monthra has been updated')
+   +'<p class="hint">You now have version '+esc(APP_VERSION)+'. Here is what is new:</p>'
+   +'<ul class="news">'+NEWS.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
+   +'<p class="hint">Your saved budget has not been changed.</p>'
+   +'<div class="btns"><button class="btn" data-act="close">Got it</button></div>';
+}
 const LEGAL_MSG='Please tick the box to agree to the Terms of use and Privacy policy.';
 function legalCheck(){
+  if(ui.opening||!ui.loaded)return;   /* wait until the account's own data has been loaded */
   const need=!!userName()&&!legalOk(),el=document.getElementById('legal-gate'),app=document.getElementById('app');
+  if(!need){legalStamp();setTimeout(newsCheck,0)}
   if(!need){if(el){el.remove();if(app&&!ui.sheet)app.inert=false}return}
   if(el)return;
   const d=document.createElement('div');d.id='legal-gate';d.className='lgate';
