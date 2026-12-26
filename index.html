@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F3F7F8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fatWOfS40zCngB6tpyTnjLpFCJfEmTbjhdXxbBtvsxc=' 'sha256-s3Rq06a8S5z4I2l9zWbQDYpbV3ZsnzPcETj1Vk52P5k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fatWOfS40zCngB6tpyTnjLpFCJfEmTbjhdXxbBtvsxc=' 'sha256-bpcFeYpEps/2bITOwLurilJHOMOtcit+Ls3LlylGtNw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://open.er-api.com https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1061,7 +1061,7 @@ const monthlyCost=s=>s.trial?0:s.freq==='annual'?s.amount/12:s.freq==='weekly'?s
 
 /* ---------- state ---------- */
 /* shown in the app (More menu and page footer). Change this date whenever a new version is published. */
-const APP_VERSION='26.12.2026-22:10 SLST',APP_VERSION_LONG='26 December 2026, 22:10 SLST';
+const APP_VERSION='26.12.2026-23:05 SLST',APP_VERSION_LONG='26 December 2026, 23:05 SLST';
 const verLine=()=>'Monthra \u00b7 Version '+APP_VERSION,byLine='Monthra by Rosnee Ahamed Kariapper';
 /* Privacy policy and Terms of use. Put a contact email between the quotes before you share the app publicly. */
 const CONTACT_EMAIL='rizny.314ck@gmail.com',LEGAL_DATE='23 December 2026';
@@ -1596,7 +1596,7 @@ function sidebar(){
   return '<aside class="side"><div class="brand"><span class="logo"></span><span class="brand-t"><span class="wm"><span class="wm-a">Month</span><span class="wm-b">ra</span></span></span><button class="iconbtn side-tg" data-act="side-toggle" aria-expanded="'+(!col)+'" aria-label="'+(col?'Show menu':'Hide menu')+'" title="'+(col?'Show menu  ( [ )':'Hide menu  ( [ )')+'">'+ico('panel',18)+'</button></div><nav aria-label="Main">'+NAV.map(g=>'<div class="nav-group"><div class="nav-h">'+g[0]+'</div>'+g[1].filter(i=>navShow(i[0])).map(i=>'<button class="nav-i" data-act="tab" data-v="'+i[0]+'" title="'+i[1]+'"'+(ui.tab===i[0]?' aria-current="page"':'')+'>'+ico(i[2],18)+'<span>'+i[1]+'</span></button>').join('')+'</div>').join('')+(toolsHidden()?'<div class="nav-group"><button class="nav-i" data-act="tools-show" title="Show savings goals, money owed, subscriptions and bank accounts">'+ico('plus',18)+'<span>More tools</span></button></div>':toolsShown()?'<div class="nav-group"><button class="nav-i" data-act="tools-hide" title="Hide the tools you are not using">'+ico('minus',18)+'<span>Fewer tools</span></button></div>':'')+'</nav><div class="side-foot"><button class="nav-i" data-act="settings" title="Budget and limits">'+ico('gear',18)+'<span>Budget and limits</span></button><button class="nav-i" data-act="data" title="Backup and data">'+ico('doc',18)+'<span>Backup and data</span></button><button class="nav-i" data-act="theme" title="Appearance">'+ico('palette',18)+'<span>Appearance</span></button><button class="nav-i" data-act="help" title="How to use">'+ico('help',18)+'<span>How to use</span></button><p id="lastbk-side">'+esc(lastBackupText())+'</p>'+userCard()+'</div></aside>';
 }
 function topbar(){
-  const showMonth=ui.tab==='overview'||ui.tab==='budget'||ui.tab==='transactions'||ui.tab==='plan'||ui.tab==='goals'||ui.tab==='subs'||(ui.tab==='statement'&&ui.sv!=='fp');
+  const showMonth=ui.tab==='overview'||ui.tab==='budget'||ui.tab==='transactions'||ui.tab==='plan'||ui.tab==='goals'||ui.tab==='subs'||ui.tab==='statement';
   const pg=PAGE[ui.tab]||['Monthra',''];
   const month=showMonth?'<div class="month"><button class="iconbtn" data-act="month-prev" aria-label="Previous month">‹</button><span class="label">'+esc(monthName(ui.month))+'</span>'+'<button class="iconbtn" data-act="month-next" aria-label="Next month">›</button>'+(ui.month===curYM()?'<span class="tag">This month</span>':'')+'</div>':'';
   const ov=ui.tab==='overview';
@@ -1682,16 +1682,138 @@ function welcome(){
 }
 function badge(catId){const c=isInc(catOf(catId).id)?'+':catName(catId).slice(0,1);return '<span class="badge" style="background:'+catColor(catId)+'">'+esc(c)+'</span>'}
 
+/* ---------- seettu position: worked out for EACH seettu in My plan, and counted in net worth only when something is genuinely owed ----------
+   A contribution is never an ordinary expense and a payout is never income (the cash-flow code decides that). This only decides what to show on the
+   balance sheet, and it never writes anything.
+   - Payout NOT yet received, and you set your turn in My plan (in a month still to come): what you have paid in is expected back, so it is counted as
+     something you own. It is ALWAYS labelled an estimate, because it depends on the group paying out.
+   - Payout received: what you still have to pay in, from the plan (remaining instalments x amount), is counted as something you owe. The money you
+     paid in is not shown as an asset as well: it came back in the payout, so nothing is counted twice.
+   - All instalments paid and a payout received: finished. Nothing is owned or owed. Any gain or cost is only shown as a result.
+   - Anything uncertain is NOT counted and is listed separately with the reason: no turn set, your turn has arrived but no payout is recorded, a payout
+     that cannot be matched to one seettu, contributions not linked to a seettu in My plan, a payout with no seettu in My plan.
+   A payout is matched to a seettu by its own link if it has one, otherwise to your only seettu, otherwise to the one whose turn month is the month it
+   was received. Instalments before your records begin (treated as paid earlier) make the figure an estimate. History uses only entries up to that date. */
+function seettuPos(upTo){
+  const items=(S.profile.items||[]).filter(i=>i.type==='seettu'),cm=upTo?ymOf(upTo):curYM(),end=upTo||'9999-12-31',rd=v=>Math.round(v*100)/100;
+  const byId={};items.forEach(i=>{byId[i.id]=i});
+  const turnYM=i=>(+i.turn>0&&i.start)?addM(ymOf(i.start),(+i.turn)-1):'';
+  const paidBy={},gotBy={},memo=[];let unlinked=0,loneGot=0,unmatched=0;
+  allTxRaw().forEach(x=>{
+    if(x.xf||x.card||x.d>end)return;
+    if(x.type==='exp'&&x.ref&&byId[x.ref]){paidBy[x.ref]=(paidBy[x.ref]||0)+x.amt;return}
+    if(x.type==='exp'&&x.cat==='seettu'){unlinked+=x.amt;return}
+    if(x.type==='inc'&&x.cat==='in_seettu'){
+      let id=x.ref&&byId[x.ref]?x.ref:'';
+      if(!id&&items.length===1)id=items[0].id;
+      if(!id&&items.length>1){const m=items.filter(i=>turnYM(i)===ymOf(x.d));if(m.length===1)id=m[0].id}
+      if(id)gotBy[id]=(gotBy[id]||0)+x.amt;else if(items.length)unmatched+=x.amt;else loneGot+=x.amt;
+    }
+  });
+  const out=[];let asset=0,liab=0,earlierAll=0;
+  items.forEach(i=>{
+    const rows=instList(i),name=i.name||'Seettu',ty=turnYM(i);
+    let earlier=0;rows.forEach(r=>{if(r.earlier&&r.ym<=cm)earlier+=r.amt});
+    const paid=(paidBy[i.id]||0)+earlier,got=gotBy[i.id]||0;
+    const remaining=rows.filter(r=>!r.earlier&&!(r.paid&&(!r.tx||r.tx.d<=end))).reduce((s,r)=>s+r.amt,0);
+    const o={id:i.id,name,paid:rd(paid),got:rd(got),remaining:rd(remaining),turn:ty,asset:0,liab:0,result:0,state:'none',est:earlier>0.005,why:''};
+    const noCount=(state,why)=>{o.state=state;o.why=why;memo.push({id:i.id,name,v:rd(paid),why})};
+    if(got>0.005){
+      if(!rows.length)noCount('no-terms','Not counted: a payout was received, but this seettu has no schedule in My plan, so Monthra cannot tell what is still to pay in.');
+      else if(remaining>0.005){o.state='owed';o.liab=rd(remaining);o.why='Payout received. The contributions still to pay, from your seettu plan.'+(o.est?' Some instalments before your records began are assumed paid, so this is an estimate.':'')}
+      else{o.state='settled';o.result=rd(got-paid);o.why='Finished: every instalment is paid and the payout is received.'}
+    }else if(unmatched>0.005)noCount('unclear',paid>0.005?'Not counted: a payout was recorded but Monthra cannot tell which of your seettus it belongs to.':'');
+    else if(paid>0.005){
+      const rec=paidBy[i.id]||0;   /* only contributions you recorded can become something you own: an assumption never creates an asset */
+      if(ty&&ty>cm&&rec>0.005){o.state='recoverable';o.asset=rd(rec);o.est=true;o.why='Money paid in, expected back when you receive your payout in '+monthName(ty)+'. An estimate: it depends on the group paying out.'+(earlier>0.005?' Instalments assumed paid before your records began are not counted.':'')}
+      else if(ty&&ty>cm)noCount('assumed','Not counted: the instalments before your records began are assumed paid but are not recorded, so they are not counted as money you own.');
+      else if(ty)noCount('due-not-recorded','Not counted: your turn ('+monthName(ty)+') has arrived but no payout is recorded. Record the payout when you receive it.');
+      else noCount('no-turn','Not counted: no payout turn is set in My plan, so Monthra cannot tell whether this money comes back.');
+    }
+    if(o.state==='unclear'&&paid<=0.005)o.state='none';
+    asset+=o.asset;liab+=o.liab;if(o.est&&(o.asset||o.liab))earlierAll+=earlier;out.push(o);
+  });
+  if(unmatched>0.005)memo.push({id:'',name:'Seettu payout',v:rd(unmatched),why:'Not counted: a payout was recorded but Monthra cannot tell which of your seettus it belongs to, so nothing is counted for the seettus it could be.'});
+  if(loneGot>0.005)memo.push({id:'',name:'Seettu payout',v:rd(loneGot),why:'Not counted: a payout was recorded but there is no seettu in My plan, so Monthra cannot tell what is still to pay in.'});
+  if(unlinked>0.005)memo.push({id:'',name:'Seettu contributions',v:rd(unlinked),why:'Not counted: paid with the category Seettu but not linked to a seettu in My plan.'});
+  return{asset:rd(asset),liab:rd(liab),net:rd(asset-liab),items:out,memo,earlier:rd(earlierAll),estimate:out.some(o=>o.est&&(o.asset||o.liab))};
+}/* ---------- interest inside loan and lease payments: optional, and only from figures the owner typed ----------
+   amount borrowed (fin) and yearly rate (rate) are both optional. Monthra never invents either.
+   Both given: a month-by-month ESTIMATE (interest is charged on the balance still owed each month).
+   Only the amount borrowed: the total cost of credit, which is exact (everything you will pay, less what you borrowed), with no monthly split.
+   Neither: nothing is shown and nothing changes. The payment amounts, statements and debts do not change in any case. */
+function instSplit(i){
+  if(!i||(i.type!=='lease'&&i.type!=='bnpl')||!hasSched(i))return null;
+  const fin=+i.fin||0,rate=+i.rate||0;if(!(fin>0))return null;
+  const L=instList(i);if(!L.length)return null;
+  const rd=v=>Math.round(v*100)/100,paidTotal=rd(L.reduce((s,r)=>s+r.amt,0));
+  if(!(rate>0))return{mode:'total',total:Math.max(0,rd(paidTotal-fin)),fin,paidTotal,rows:null,future:null,short:false};
+  const mr=rate/1200;let bal=fin,tot=0,fut=0;
+  const rows=L.map(r=>{
+    const intr=Math.min(r.amt,rd(bal*mr));let prin=Math.max(0,rd(r.amt-intr));if(prin>bal)prin=rd(bal);
+    const it=rd(r.amt-prin);bal=rd(bal-prin);tot+=it;if(!r.paid&&!r.earlier)fut+=it;
+    return{ym:r.ym,n:r.n,amt:r.amt,int:it,prin,bal,paid:r.paid,earlier:r.earlier,tx:r.tx};
+  });
+  return{mode:'estimate',total:rd(tot),fin,rate,paidTotal,rows,future:rd(fut),short:bal>0.5,balEnd:bal};
+}
+/* estimated interest inside the loan and lease payments you made in month m (an estimate: only items with both figures typed) */
+function interestMemo(m){
+  let est=0,n=0;
+  (S.profile.items||[]).forEach(i=>{const s=instSplit(i);if(!s||s.mode!=='estimate')return;
+    s.rows.forEach(r=>{if(r.paid&&r.tx&&ymOf(r.tx.d)===m&&r.amt>0){est+=r.int*Math.min(1,r.tx.amt/r.amt);n++}})});
+  return{est:Math.round(est*100)/100,n};
+}
+/* interest still inside the unpaid loan and lease payments (an estimate) */
+function futureInterest(){
+  let est=0,n=0;(S.profile.items||[]).forEach(i=>{const s=instSplit(i);if(s&&s.mode==='estimate'){est+=s.future;n++}});
+  return{est:Math.round(est*100)/100,n};
+}
+/* ---------- financial position at the end of an earlier month ----------
+   Every line says how far it can be trusted: 'rec' = worked out exactly from the opening balances and entries you recorded up to that day;
+   'est' = needs an assumption; 'na' = cannot be worked out from what is recorded. Months before your records begin are not available. */
+function trackStartYM(){
+  const P=S.profile||{};let s=/^\d{4}-\d{2}$/.test(P.since||'')?P.since:'';
+  allTxRaw().forEach(x=>{const m=ymOf(x.d);if(!s||m<s)s=m});
+  return s;
+}
+function positionAt(m){
+  const P=S.profile,end=lastDayOf(m),cur=curYM(),ts=trackStartYM(),lines=[],rd=v=>Math.round(v*100)/100;
+  const out={m,asAt:end,lines,assets:0,liab:0,net:0,est:0,na:0,unavailable:false,reason:''};
+  if(!ts||m<ts){out.unavailable=true;out.reason=ts?'Your records begin in '+monthName(ts)+'. Earlier months cannot be worked out.':'There are no entries yet.';return out}
+  const em=earmarkIds(),raw=allTxRaw(),add=(grp,label,v,st,note)=>{lines.push({grp,label,v:rd(v),st,note:note||''});if(st==='est')out.est++;if(st==='na')out.na++;if(st!=='na'){if(grp==='asset')out.assets+=v;else out.liab+=v}};
+  (P.accounts||[]).forEach(a=>{const rc=(P.recon||{})[a.id],ok=rc&&Math.abs(+rc.diff)<0.005;add('asset',(a.bank||'')+(a.name?' · '+a.name:'')||'Account',balance(a,end),'rec',ok?'matched your bank on '+fmtDate(rc.d):'')});
+  (P.goals||[]).filter(g=>!goalEarmark(g)).forEach(g=>{
+    if(m>=cur){add('asset',g.name+' (held separately)',+g.saved||0,'rec');return}
+    const after=raw.filter(x=>x.ref===g.id&&x.d>end).reduce((s,x)=>s+(x.type==='exp'?x.amt:-x.amt),0);
+    add('asset',g.name+' (held separately)',Math.max(0,(+g.saved||0)-after),'est','assumes the saved amount changed only through recorded entries')});
+  (P.rp||[]).forEach(r=>{
+    const all=raw.filter(x=>x.rpid===r.id),sumAll=all.reduce((s,x)=>s+x.amt,0),upto=all.filter(x=>x.d<=end).reduce((s,x)=>s+x.amt,0);
+    const init=Math.max(0,(+r.paid||0)-sumAll),v=Math.max(0,(+r.amount||0)-init-upto);if(v<0.005)return;
+    add(r.kind==='rec'?'asset':'liab',(r.kind==='rec'?'Owed to you by ':'You owe ')+(r.who||'someone'),v,m>=cur?'rec':'est',m>=cur?'':'assumes it already existed on that date')});
+  cardsSync();
+  (P.items||[]).forEach(i=>{
+    if(i.type==='card'){const v=cardOwedAt(i,end);if(v>0.005)add('liab',itTitle(i),v,'rec');return}
+    if(i.type!=='lease'&&i.type!=='bnpl')return;
+    if(startYM(i)&&startYM(i)>m)return;
+    if(i.type==='bnpl'&&!i.until){if(m===cur){const v=owedAt(i,m,0);if(v>0.005)add('liab',i.name,v,'rec')}else add('liab',i.name+' (balance on that date is not available)',0,'na');return}
+    let v=0,unrec=false;instList(i).forEach(r=>{if(r.paid&&r.tx&&r.tx.d<=end)return;if(r.earlier){if(r.ym<=m&&r.ym>=ts)unrec=true;return}v+=r.amt});
+    if(v>0.005)add('liab',i.name,v,unrec?'est':'rec',unrec?'some earlier payments are not recorded, so they are assumed paid':'')});
+  const sp=seettuPos(end);
+  sp.items.forEach(o=>{if(o.asset>0.005)add('asset','Seettu ('+o.name+'): money paid in, expected back',o.asset,'est',o.why);if(o.liab>0.005)add('liab','Seettu ('+o.name+'): contributions still to pay after your payout',o.liab,o.est?'est':'rec',o.why)});
+  out.memo=sp.memo;
+  out.assets=rd(out.assets);out.liab=rd(out.liab);out.net=rd(out.assets-out.liab);
+  return out;
+}
 function balanceSheet(){
-  const P=S.profile,items=P.items||[],cur=curYM(),rp=rpTotals();
+  const P=S.profile,items=P.items||[],cur=curYM(),rp=rpTotals(),sp=seettuPos();
   const accs=P.accounts.map(a=>({name:(a.bank||'')+(a.name?' · '+a.name:''),v:balance(a)}));
   const goals=(P.goals||[]).map(g=>({name:g.name,v:+g.saved||0,em:goalEarmark(g)}));
   const cards=items.filter(i=>i.type==='card').map(i=>({name:itTitle(i),v:+i.balance||0}));
   const bnpl=items.filter(i=>i.type==='bnpl').map(i=>({name:i.name,v:owedAt(i,cur,0)}));
   const lease=items.filter(i=>i.type==='lease').map(i=>({name:i.name,v:owedAt(i,cur,0)}));
   const sum=a=>a.reduce((s,x)=>s+x.v,0);
-  const potT=sum(goals.filter(g=>!g.em)),emT=sum(goals.filter(g=>g.em)),assets=sum(accs)+potT+rp.r,liab=sum(cards)+sum(bnpl)+sum(lease)+rp.p;
-  return{accs,goals,cards,bnpl,lease,rec:rp.r,pay:rp.p,assets,liab,net:assets-liab,accT:sum(accs),goalT:sum(goals),potT,emT,cardT:sum(cards),bnplT:sum(bnpl),leaseT:sum(lease)};
+  const potT=sum(goals.filter(g=>!g.em)),emT=sum(goals.filter(g=>g.em)),assets=sum(accs)+potT+rp.r+sp.asset,liab=sum(cards)+sum(bnpl)+sum(lease)+rp.p+sp.liab;
+  return{accs,goals,cards,bnpl,lease,rec:rp.r,pay:rp.p,assets,liab,net:assets-liab,accT:sum(accs),goalT:sum(goals),potT,emT,cardT:sum(cards),bnplT:sum(bnpl),leaseT:sum(lease),seetA:sp.asset,seetL:sp.liab,seet:sp};
 }
 /* ---------- savings goals and sinking funds ---------- */
 const GOAL_NAMES=['Emergency fund','Avurudu / festive fund','Insurance premium (yearly)','Vehicle revenue licence & insurance','School term fees','Medical fund','Holiday','Wedding / function gifts','Home repairs','Course / exam fees','New phone or laptop','Pilgrimage or family trip'];
@@ -2938,6 +3060,8 @@ function creditSheet(d,custom){
    +F('name','Name','text',d.name,'maxlength="40" placeholder="e.g. Bike lease, Phone on KOKO"')
    +'<div class="row2">'+F('start','First payment date','date',s0)+F('end','Last payment date','date',e0)+'</div>'
    +'<div class="row2">'+F('n','Number of months','number',n0,'inputmode="numeric" min="1" step="1"')+F('amt','Monthly payment (Rs.)','number',d.amount,'inputmode="decimal" min="0" step="0.01" placeholder="e.g. 22000"')+'</div>'
+   +'<div class="row2">'+F('fin','Amount borrowed or financed (optional)','number',d.fin,'inputmode="decimal" min="0" step="0.01" placeholder="blank = unknown"')+F('rate','Yearly interest rate % (optional)','number',d.rate,'inputmode="decimal" min="0" max="100" step="0.01" placeholder="blank = unknown"')+'</div>'
+   +'<p class="hint" style="margin:0">Optional. Fill these in only if you know them: Monthra never guesses. With the amount borrowed, it shows the total cost of the credit. With the yearly rate too, it also estimates how much of each payment is interest, and says so. Your payments, statements and debts stay exactly as they are.</p>'
    +'<div class="field"><label for="ci-on">Progress</label><input id="ci-on" class="ro" readonly tabindex="-1" value=""></div>'
    +'<p class="hint" style="margin:0">Example: a bike lease of Rs. 22,000 a month for 36 months that started on 28 March 2026. Enter the first payment date and the number of months, and Monthra works out the last payment date.</p><p id="ci-prev" class="hint" aria-live="polite"></p><div id="f-err" class="bad-t small" aria-live="polite"></div>'
    +'<div class="btns">'+(!isNew?'<button class="btn danger" data-act="del-item" data-id="'+esc(d.id)+'">Delete</button>':'')+'<button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="'+(custom?'save-custom':'save-credit')+'" data-id="'+esc(d.id||'')+'">Save</button></div>';
@@ -2953,6 +3077,10 @@ function saveCredit(b){
   if(ymOf(ed)<ymOf(sd))return 'The last payment date must be on or after the first payment date.';
   if(!(amt>0))return 'Enter the amount you pay each month.';
   if(mDiff(ymOf(sd),ymOf(ed))+1>600)return 'That is longer than 50 years. Please check the dates.';
+  const finTxt=val('ci-fin').trim(),rateTxt=val('ci-rate').trim(),fin=finTxt===''?0:parseFloat(finTxt),rate=rateTxt===''?0:parseFloat(rateTxt);
+  if(finTxt!==''&&!(fin>=0&&fin<1e12))return 'The amount borrowed must be a number, or leave it empty.';
+  if(rateTxt!==''&&!(rate>=0&&rate<=100))return 'The yearly interest rate must be between 0 and 100, or leave it empty.';
+  if(fin>0&&fin>amt*(mDiff(ymOf(sd),ymOf(ed))+1)+0.5)return 'The amount borrowed is more than all your payments add up to. Please check the figures, or leave it empty.';
   const s0=ymOf(sd),e0=ymOf(ed),n=mDiff(s0,e0)+1,isB=tsel?tsel==='bnpl':!!(old&&old.type==='bnpl');
   const ct=tsel?(tsel==='other'?other:creditLabel(tsel)):(old&&old.ctype)||'';
   const limit=+S.profile.bnplLimit||0,inUse=bnplInUse()-(old&&old.type==='bnpl'?bnplInUse1(old):0),total=amt*n;
@@ -2960,6 +3088,7 @@ function saveCredit(b){
   const it=isB?{id:old?old.id:uid(),type:'bnpl',name,provider:(old&&old.provider)||'BNPL',amount:amt,left:n,freq:'monthly',next:sd,from:s0,until:e0,ctype:ct}
               :{id:old?old.id:uid(),type:'lease',name,amount:amt,term:n,start:sd,from:s0,until:e0,paid:(old&&old.paid!=null?old.paid:''),ctype:ct};
   if(old&&old.changes&&old.changes.length)it.changes=old.changes;
+  if(fin>0){it.fin=fin;if(rate>0)it.rate=rate}   /* optional and only what was typed; nothing is ever filled in for the owner */
   if(!S.profile.items)S.profile.items=[];
   if(old){Object.keys(old).forEach(k=>delete old[k]);Object.assign(old,it)}else S.profile.items.push(it);
   return '';
@@ -3231,6 +3360,19 @@ function creditBook(){
 const stRow=(label,v,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+esc(label)+'</td><td class="num">'+esc(money(v))+'</td></tr>';
 const stHead=t=>'<h3>'+esc(t)+'</h3>';
 const stTbl=a=>'<table class="st"><tbody>'+a.join('')+'</tbody></table>';
+function interestMemoHtml(m){const im=interestMemo(m);return im.n?'<p class="hint"><b>Estimate:</b> about '+esc(money(im.est))+' of the loan and lease payments above is interest, worked out from the amounts borrowed and yearly rates you entered. It is still inside the payments above and is not counted as everyday spending.</p>':''}
+/* a table of the position at the end of an earlier month, each line marked as from your records, an estimate, or not available */
+function positionHtml(m){
+  const p=positionAt(m),R=stRow,H=stHead,tbl=stTbl,stl={rec:'<span class="pill good">From your records</span>',est:'<span class="pill warn">Estimate</span>',na:'<span class="pill muted">Not available</span>'};
+  const head='<div>'+H('Position at the end of '+monthName(m))+'<p class="muted small" style="margin:0 0 6px">As at '+esc(fmtDate(p.asAt))+'</p>';
+  if(p.unavailable)return head+'<p class="hint">Not available. '+esc(p.reason)+'</p></div>';
+  const row=(l)=>'<tr><td>'+esc(l.label)+(l.note?' <span class="muted small">('+esc(l.note)+')</span>':'')+'</td><td class="num">'+(l.st==='na'?'-':esc(money(l.v)))+'</td><td>'+stl[l.st]+'</td></tr>';
+  const A=p.lines.filter(l=>l.grp==='asset'),Lb=p.lines.filter(l=>l.grp==='liab');
+  const tb=(t,a,tot,tl)=>'<table class="st"><tbody><tr><th colspan="3">'+t+'</th></tr>'+(a.length?a.map(row).join(''):'<tr><td class="muted">Nothing recorded</td><td></td><td></td></tr>')+'<tr class="tot"><td>'+tl+'</td><td class="num">'+esc(money(tot))+'</td><td></td></tr></tbody></table>';
+  return head+tb('What you owned',A,p.assets,'Total assets')+tb('What you owed',Lb,p.liab,'Total liabilities')+tbl([R('Net worth at the end of '+monthName(m),p.net,'tot')])
+   +((p.memo&&p.memo.length)?H('Seettu not counted in net worth')+tbl(p.memo.map(x=>R(x.name+': '+x.why,x.v,'sub'))):'')
+   +'<p class="hint">"From your records" is worked out exactly from the opening balances you entered and the entries you recorded up to that day. Monthra cannot check an opening balance. An estimate needs an assumption, which is written next to it. "Not available" means it cannot be worked out from what is recorded, so it is left out of the totals'+(p.na>0?' ('+p.na+' item'+(p.na>1?'s':'')+')':'')+(p.est>0?'. '+p.est+' line'+(p.est>1?'s are':' is')+' an estimate, so the net worth is an estimate too':'')+'.</p></div>';
+}
 function plHtml(){
   const d=stmtData(),m=d.m,R=stRow,H=stHead,tbl=stTbl;
   const incRows=INCOME.filter(c=>d.inc[c.id]).map(c=>R(c.n,d.inc[c.id],'sub'));
@@ -3254,7 +3396,7 @@ function plHtml(){
     +((d.unlinkedIn>0||d.unlinkedOut>0)&&(S.profile.accounts||[]).length?'<p class="hint"><strong>Not linked to an account:</strong> '+esc(money(d.unlinkedIn))+' in and '+esc(money(d.unlinkedOut))+' out. These entries are counted above as cash, but they are not in any account balance. Choose an account on them, or leave them as cash in hand.</p>':'')
     +(salNext()?'<p class="hint">Each amount is shown on the date it happened. A salary received on the 28th is cash of that month, even though your budget counts it for the next month.</p>':'')
     +(d.refT>0?'<p class="hint">'+esc(money(d.refT))+' came back as refunds or reimbursements. It is cash in, but it is not income.</p>':'')
-    +'<p class="hint">Paying off a card, loan or lease, and putting money into savings, move money but are not everyday spending. They are shown on their own lines. A card, loan or lease payment is shown as one amount: any interest and fees inside it are not separated. To see a card\'s interest or late fee as spending, record it as a charge on that card.</p></div>'+acct;
+    +'<p class="hint">Paying off a card, loan or lease, and putting money into savings, move money but are not everyday spending. They are shown on their own lines. A card, loan or lease payment is shown as one amount: any interest and fees inside it are not separated. To see a card\'s interest or late fee as spending, record it as a charge on that card.</p>'+interestMemoHtml(m)+'</div>'+acct;
   return '<article class="stmt" id="stmt"><div><h2>Monthly cash flow</h2><p class="muted">'+esc(monthName(m))+' · Amounts in '+esc(REG().cname)+' · Prepared '+esc(fmtDate(today()))+'</p></div>'+income+spend+everyday+credit+fixed+result+'<p class="hint">This is one month only, not a running total. Prepared from the records in Monthra. It is a personal summary, not an audited statement.</p></article>';
 }
 function fpHtml(){
@@ -3263,10 +3405,12 @@ function fpHtml(){
     bs.accs.map(a=>R(a.name||'Account',a.v,'sub')).join(''),
     bs.goals.filter(a=>!a.em).map(a=>R(a.name+' (held separately)',a.v,'sub')).join(''),
     bs.rec>0?R('Owed to you',bs.rec,'sub'):'',
+    bs.seet.items.filter(o=>o.asset>0.005).map(o=>R('Seettu ('+o.name+'): money paid in, expected back (estimate)',o.asset,'sub')).join(''),
     R('Total assets',bs.assets,'tot')])+(bs.emT>0?'<p class="hint">Of your account balances, '+esc(money(bs.emT))+' is set aside for savings goals ('+bs.goals.filter(a=>a.em).map(a=>esc(a.name)).join(', ')+'). It is inside the accounts above, so it is not added again.</p>':'');
   const liab=tbl(['<tr><th colspan="2">What you owe</th></tr>',
     cb.groups.map(g=>R(g.label,g.total,'grp')+g.rows.map(r=>R(r.name,r.v,'sub')).join('')).join(''),
     bs.pay>0?R('Owed to others',bs.pay,'sub'):'',
+    bs.seet.items.filter(o=>o.liab>0.005).map(o=>R('Seettu ('+o.name+'): contributions still to pay after your payout',o.liab,'sub')).join(''),
     R('Total liabilities',bs.liab,'tot')]);
   const net=tbl([R('Total assets',bs.assets),R('Total liabilities',-bs.liab),R('Net worth',bs.net,'tot')]);
   const ends=[];
@@ -3280,13 +3424,16 @@ function fpHtml(){
     +'<div>'+H('Assets (what you own)')+assets+'</div><div>'+H('Liabilities (what you owe), including all your credit')+liab+'</div><div>'+H('Net worth')+net+'</div>'
     +'<div>'+H('Credit summary')+summary+'</div>'
     +(rpRows.length?'<div>'+H('Amounts owed to you and by you still open')+tbl(rpRows)+'</div>':'')
+    +(bs.seet.items.length||bs.seet.memo.length?'<p class="hint"><b>Seettu.</b> It changes net worth only when something is genuinely owed. Money you have paid in is shown as something you own (an <b>estimate</b>, because it depends on the group paying out) only while your payout is still to come and you have set your turn in My plan. After you receive the payout, only the contributions still to pay are shown, as something you owe. A contribution is not an ordinary expense and a payout is never income.'+(bs.seet.earlier>0.005?' Some instalments before your records began are assumed paid, so a figure is an estimate.':'')+(bs.seet.asset>0.005?' Net worth above includes this estimate.':'')+'</p>':'')
+    +(bs.seet.memo.length?'<div>'+H('Seettu not counted in net worth')+tbl(bs.seet.memo.map(m=>R(m.name+': '+m.why,m.v,'sub')))+'</div>':'')    +(()=>{const fi=futureInterest();return fi.n?'<p class="hint"><b>Estimate:</b> about '+esc(money(fi.est))+' of the credit you still owe is future interest, worked out from the amounts borrowed and yearly rates you entered. It is inside the totals above, because that is what you would pay if you keep to the plan.</p>':''})()
+    +(ui.month<cur?positionHtml(ui.month):'')
     +'<p class="hint">Account balances are your opening balances plus the transactions you recorded. Each credit shows everything you still have to pay on it, from the Plan tab. Net worth is what you own minus everything you owe. Interest on a card is estimated in the plan as the yearly rate divided by 12 each month: your bank may work it out differently (daily, or from the statement date), so use your statement for exact amounts. Enter interest and fees your bank charged as an expense in "Interest, bank charges &amp; fees".</p></article>';
 }
 function statementTab(){
   const sv=ui.sv==='fp'?'fp':'pl';
   const ctrl='<section class="card noprint" style="display:grid;gap:12px"><div class="pseg" role="tablist" aria-label="Choose a statement">'+[['pl','Monthly cash flow'],['fp','Financial summary']].map(v=>'<button role="tab" data-act="sv" data-v="'+v[0]+'" aria-selected="'+(v[0]===sv)+'">'+v[1]+'</button>').join('')+'</div>'
     +'<div class="btns" style="justify-content:flex-start"><button class="btn" data-act="print">Print or save as PDF</button><button class="btn ghost" data-act="stmt-csv">Download as CSV</button><button class="btn ghost" data-act="report">Monthly report</button></div>'
-    +'<p class="hint">'+(sv==='pl'?'Cash flow for one month: money in and money out on the day it happened. Use the arrows at the top to change the month.':'What you own and what you owe, as at today. It does not depend on the month.')+'</p></section>';
+    +'<p class="hint">'+(sv==='pl'?'Cash flow for one month: money in and money out on the day it happened. Use the arrows at the top to change the month.':'What you own and what you owe, as at today. For an earlier month, a second table below shows the position at the end of that month. Use the arrows at the top to change the month.')+'</p></section>';
   return ctrl+(sv==='pl'?plHtml()+closeCard(ui.month):fpHtml());
 }
 function stmtCsv(){
@@ -3294,10 +3441,18 @@ function stmtCsv(){
   if(ui.sv==='fp'){
     rows.push(['As at',today(),'']);
     bs.accs.forEach(a=>rows.push(['Assets',a.name,a.v]));bs.goals.filter(a=>!a.em).forEach(a=>rows.push(['Assets',a.name+' (held separately)',a.v]));bs.goals.filter(a=>a.em).forEach(a=>rows.push(['Included in accounts',a.name+' (set aside)',a.v]));
-    rows.push(['Assets','Receivables',bs.rec]);rows.push(['Assets','Total assets',bs.assets]);
+    rows.push(['Assets','Receivables',bs.rec]);bs.seet.items.filter(o=>o.asset>0.005).forEach(o=>rows.push(['Assets','Seettu ('+o.name+'): money paid in, expected back (estimate)',o.asset]));rows.push(['Assets','Total assets',bs.assets]);
     cb.groups.forEach(g=>{g.rows.forEach(r=>rows.push(['Liabilities - '+g.label,r.name,r.v]));rows.push(['Liabilities - '+g.label,'Subtotal',g.total])});
-    rows.push(['Liabilities','Payables',bs.pay]);rows.push(['Liabilities','Total liabilities',bs.liab]);
-    rows.push(['Net worth','',bs.net]);
+    rows.push(['Liabilities','Payables',bs.pay]);bs.seet.items.filter(o=>o.liab>0.005).forEach(o=>rows.push(['Liabilities','Seettu ('+o.name+'): contributions still to pay after your payout'+(o.est?' (estimate)':''),o.liab]));rows.push(['Liabilities','Total liabilities',bs.liab]);
+    rows.push(['Net worth',bs.seet.asset>0.005?'Includes a seettu estimate':'',bs.net]);
+    bs.seet.memo.forEach(m=>rows.push(['Memo (not counted in net worth)',m.name+': '+m.why,m.v]));
+    {const fi=futureInterest();if(fi.n)rows.push(['Memo (estimate)','Future interest inside the credit still owed, from the amounts borrowed and rates entered',fi.est])}
+    if(ui.month<curYM()){const p=positionAt(ui.month),lab={rec:'from your records',est:'estimate',na:'not available'};
+      rows.push(['Position at the end of',monthName(ui.month),'']);
+      if(p.unavailable)rows.push(['Position at the end of '+monthName(ui.month),'Not available: '+p.reason,'']);
+      else{p.lines.forEach(l=>rows.push([(l.grp==='asset'?'Assets':'Liabilities')+' at month end ('+lab[l.st]+')',l.label,l.st==='na'?'':l.v]));
+        (p.memo||[]).forEach(m=>rows.push(['Memo (not counted in net worth)',m.name+': '+m.why,m.v]));
+        rows.push(['Month end','Total assets',p.assets]);rows.push(['Month end','Total liabilities',p.liab]);rows.push(['Month end','Net worth'+(p.est>0?' (estimate)':''),p.net])}}
   }else{
     const d=stmtData();
     rows.push(['Report','Monthly cash flow','']);rows.push(['Month',monthName(d.m),'']);rows.push(['Basis','Each amount is on the date it happened','']);
@@ -3312,6 +3467,7 @@ function stmtCsv(){
     rows.push(['Not cash','Charged to credit cards (not cash yet)',d.cardBuyT]);rows.push(['Not cash','Refunded onto credit cards (no cash)',d.cardRefT]);rows.push(['Not cash','Set aside for goals (stays in accounts)',d.asideT]);
     rows.push(['Not linked to an account','Money in',d.unlinkedIn]);rows.push(['Not linked to an account','Money out',d.unlinkedOut]);
     rows.push(['Note','Card, loan and lease payments are one amount each: interest and fees inside them are not separated','']);
+    {const im=interestMemo(d.m);if(im.n)rows.push(['Memo (estimate)','Interest inside loan and lease payments this month, from the amounts borrowed and rates entered (already inside Credit payments)',im.est])}
     rows.push(['Cash out','Total money out (cash)',d.outT]);rows.push(['Net cash flow',d.net>=0?'More money came in than went out':'More money went out than came in',d.net]);
   }
   return '\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\n');
@@ -3686,16 +3842,19 @@ function instSheet(d){
     total=n;pct=total?done/total*100:0;
     sumH='<div class="small muted" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>You owe '+M(+i.balance||0)+(+i.limit>0?' of a '+M(i.limit)+' limit':'')+'</span><span>'+(lastYM?'Paid off by '+esc(monthName(lastYM)):'')+'</span></div>';
   }else{
-    const L=instList(i);
+    const L=instList(i),spl=instSplit(i),splRow={};if(spl&&spl.rows)spl.rows.forEach(x=>{splRow[x.ym]=x});
     L.forEach(r=>{
       total++;const dn=r.paid||r.earlier;if(dn)done++;else left+=r.amt;
       const over=!r.paid&&!r.earlier&&r.ym<cur,now=r.ym===cur;
       const st=r.paid?pill('Paid'+(r.tx?' '+esc(fmtDate(r.tx.d)):''),'good'):r.earlier?pill('Paid earlier','muted'):over?pill('Overdue','bad'):now?pill('Due this month','warn'):pill('Upcoming','muted');
-      lines+='<div class="sch'+(dn?' done':'')+(now?' now':'')+'"><span class="sn">'+r.n+'</span><span class="sm">'+mon(r.ym)+'</span><span class="sa num">'+M(r.amt)+'</span><span class="ss">'+st+'</span><span class="sb">'+(!dn&&r.ym>=cur&&hasSched(i)?'<button class="btn ghost small" data-act="pay-inst" data-id="'+esc(i.id)+'" data-m="'+r.ym+'">Mark paid</button>':'')+'</span></div>';
+      const sx=splRow[r.ym],sxt=sx?'<small class="muted" style="display:block">interest about '+M(sx.int)+' (estimate)</small>':'';
+      lines+='<div class="sch'+(dn?' done':'')+(now?' now':'')+'"><span class="sn">'+r.n+'</span><span class="sm">'+mon(r.ym)+sxt+'</span><span class="sa num">'+M(r.amt)+'</span><span class="ss">'+st+'</span><span class="sb">'+(!dn&&r.ym>=cur&&hasSched(i)?'<button class="btn ghost small" data-act="pay-inst" data-id="'+esc(i.id)+'" data-m="'+r.ym+'">Mark paid</button>':'')+'</span></div>';
       lastYM=r.ym;
     });
     pct=total?done/total*100:0;
     sumH='<div class="small muted" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>'+done+' of '+total+' paid</span><span>Still to pay '+M(left)+(lastYM?' · last payment '+esc(monthName(lastYM)):'')+'</span></div>';
+    if(spl&&spl.mode==='total')sumH+='<p class="hint" style="margin:6px 0 0"><b>Total cost of this credit: '+M(spl.total)+'.</b> All the payments added up ('+M(spl.paidTotal)+') less the amount borrowed ('+M(spl.fin)+'). This is exact from your figures. Add the yearly interest rate to see an estimate of the interest in each payment.</p>';
+    if(spl&&spl.mode==='estimate')sumH+='<p class="hint" style="margin:6px 0 0"><b>Estimate:</b> about '+M(spl.total)+' of all the payments is interest, and about '+M(spl.future)+' of what is still to pay. It is worked out from the amount borrowed ('+M(spl.fin)+') and the yearly rate you entered ('+esc(String(spl.rate))+'%), charged on the balance still owed each month. Your lender may work it out differently, so use your loan statement for exact figures.'+(spl.short?' <b>These payments do not fully repay the amount borrowed at this rate. Please check the figures.</b>':'')+'</p>';
   }
   const kind=i.type==='card'?'Credit card':i.type==='lease'?lbl('lease'):i.type==='seettu'?lbl('seettu'):i.type==='bnpl'?(i.provider&&i.provider!=='BNPL'?i.provider:'Pay later'):lbl('fixed');
   return head(i.type==='card'?itTitle(i):i.name)+'<div class="small muted" style="margin-top:-6px">'+esc(kind)+'</div>'
@@ -5158,10 +5317,10 @@ function legalStamp(){
 /* "Monthra has been updated" notice. Shown ONCE per device, to people who already use the app, the first time they open it after
    a release that changes NEWS_ID, and ONCE to everyone who is new (after set-up). It never opens over another pop-up, during set-up or before the agreement.
    To announce an update: change NEWS_ID and rewrite NEWS. Leave both alone for small fixes and nobody is interrupted. */
-const NEWS_ID='2026-12-26-d',NEWS_KEY='monthra-news',NEWS=[
-  'Refunds paid into your bank are now shown as cash in but not as income, on the statement and in the CSV. A card paid or refunded by more than you owed now shows a credit with that card on My plan.',
-  'Safer downloads: a shop or note that starts with = + - or @ can no longer run as a formula when you open the CSV in a spreadsheet, and calendar files cannot be altered by odd text in a name.',
-  'Closing a pop-up with the keyboard now puts you back on the button you used to open it.'
+const NEWS_ID='2026-12-27-acc',NEWS_KEY='monthra-news',NEWS=[
+  'Seettu can now appear in your net worth, but only when something is genuinely owed. If your payout is still to come and you have set your turn in My plan, the money you have paid in shows as something you own, marked as an estimate. After you receive your payout, only the contributions still to pay show, as something you owe. Anything uncertain is listed as not counted, with the reason. A payout is still never income.',
+  'Loans and leases can now have two optional extra boxes: the amount borrowed and the yearly interest rate. Fill them in only if you know them. Monthra then shows the total cost of the credit, and an estimate of the interest inside each payment, clearly marked as an estimate. Your payments and debts do not change.',
+  'The Financial summary now shows your position at the end of an earlier month. Every line says whether it comes from your records, is an estimate, or is not available. Use the month arrows at the top to choose the month.'
 ];
 function newsCheck(){
   try{
